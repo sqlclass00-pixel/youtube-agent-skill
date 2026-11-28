@@ -1,7 +1,7 @@
 # The YouTube agent skill (sqlclass00-pixel edition)
 
-> **Branches:** `main` is the starting point for new automations. The working clipping setup lives on
-> [`clipping-automation`](../../tree/clipping-automation) and stays untouched while new work happens.
+> **Branches:** `main` is the starting point for new automations. The working GTA YouTube clipping setup lives on
+> [`gta-youtube-clipping`](../../tree/gta-youtube-clipping) and stays untouched while new work happens.
 > New automation: `git checkout main && git checkout -b automation-<name>`, build and test it there,
 > merge it only when it works.
 
