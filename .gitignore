@@ -17,3 +17,9 @@ token*.json
 *.wav
 *.png
 !docs/**/*.png
+
+# never commit app keys or watcher state
+kick.env
+state.json
+drafts/
+*.webm

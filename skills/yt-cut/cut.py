@@ -7,6 +7,10 @@
     python3 cut.py short in.mp4 --start 3730 --end 3768 --cam 1500,780,420,300 --out clip.mp4
       --cam x,y,w,h is the facecam box in the SOURCE frame (pixels). Get it from a frame:
       python3 cut.py frame in.mp4 --at 60 --out frame.png   then look at frame.png.
+  Vertical Short, gameplay with no facecam (4:3 centre crop over a blurred copy of the frame):
+    python3 cut.py short in.mp4 --start 1:02:10 --end 1:02:48 --layout blur --out clip.mp4
+  Hook text on screen for the first 3.5 seconds ("\\n" or "|" for a second line):
+    ... --hook "FAKE FIREMEN|TAKE A CAR"
   Burn captions into a Short (srt timed to the full video; it is re-timed to the clip):
     ... --srt vod.srt
   Streamer handle on screen for the whole clip (most clipping campaigns require it):
@@ -62,8 +66,8 @@ def retime_srt(src, start, end, dst):
 
 def sub_filter(path):
     p = path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-    return (f"subtitles='{p}':force_style='FontName=Arial,Fontsize=13,Bold=1,PrimaryColour=&H00FFFFFF,"
-            f"OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=55'")
+    return (f"subtitles='{p}':force_style='FontName=Arial,Fontsize=14,Bold=1,PrimaryColour=&H0000FFFF,"
+            f"OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=50'")
 
 def font_arg(a):
     f = opt(a, "--font")
@@ -78,6 +82,11 @@ def handle_filter(a, text):
     t = text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019")
     return (f"drawtext={font_arg(a)}:text='{t}':fontsize=54:fontcolor=white:borderw=4:bordercolor=black:"
             f"box=1:boxcolor=black@0.35:boxborderw=14:x=(w-text_w)/2:y=70")
+
+def text_filter(a, text, size, y, extra=""):
+    t = text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019")
+    return (f"drawtext={font_arg(a)}:text='{t}':fontsize={size}:fontcolor=white:borderw=6:bordercolor=black:"
+            f"x=(w-text_w)/2:y={y}{extra}")
 
 def enc(a):
     return ["-c:v", "libx264", "-preset", opt(a, "--preset", "veryfast"), "-crf", opt(a, "--crf", "20"),
@@ -98,6 +107,12 @@ def short(a, src):
               f"[a]crop={w}:{h}:{x}:{y},scale=1080:{top_h}:force_original_aspect_ratio=increase,crop=1080:{top_h}[cam];"
               f"[b]crop={gw}:{info['h']}:{gx}:0,scale=1080:{bot_h}:force_original_aspect_ratio=increase,crop=1080:{bot_h}[game];"
               f"[cam][game]vstack=inputs=2,setsar=1[v0]")
+    elif opt(a, "--layout") == "blur":
+        cw = min(info["w"], info["h"] * 4 // 3) // 2 * 2
+        vf = (f"[0:v]split=2[a][b];"
+              f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.15[bg];"
+              f"[b]crop={cw}:{info['h']}:(iw-{cw})/2:0,scale=1080:810[fg];"
+              f"[bg][fg]overlay=0:555,setsar=1[v0]")
     else:
         vf = "[0:v]crop='min(iw,ih*9/16)':ih,scale=1080:1920,setsar=1[v0]"
     tmp_srt = None; last = "v0"
@@ -107,6 +122,10 @@ def short(a, src):
             vf += f";[v0]{sub_filter(tmp_srt)}[v1]"; last = "v1"
     if opt(a, "--handle"):
         vf += f";[{last}]{handle_filter(a, opt(a, '--handle'))}[vh]"; last = "vh"
+    if opt(a, "--hook"):
+        lines = opt(a, "--hook").replace("\\n", "|").split("|")
+        hk = ",".join(text_filter(a, l, 74, 250 + i * 92, ":enable='lt(t,3.5)'") for i, l in enumerate(lines))
+        vf += f";[{last}]{hk}[vk]"; last = "vk"
     cmd = ["ffmpeg", "-y", "-hide_banner", "-ss", str(start), "-to", str(end), "-i", src,
            "-filter_complex", vf, "-map", f"[{last}]"]
     if info["audio"]: cmd += ["-map", "0:a:0"]

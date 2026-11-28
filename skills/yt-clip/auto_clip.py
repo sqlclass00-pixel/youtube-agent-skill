@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""auto_clip.py - watch Kick channels and turn each finished stream into draft Shorts.
+
+    py auto_clip.py --once                  # one check of every channel in channels.json (use this on a schedule)
+    py auto_clip.py --vod https://kick.com/lysium/videos/<id> --channel lysium   # clip one VOD now
+    py auto_clip.py --file stream.mp4 --channel lysium                          # clip a local file (testing)
+
+What one run does, per channel in channels.json:
+  1. Asks Kick (your app key in kick.env, via kick_check.py) whether the channel is live. Live -> wait.
+  2. Offline -> finds the newest past stream it has not clipped yet.
+  3. Downloads a LOW-QUALITY copy (for audio), finds the loud moments (loudpeaks.py).
+  4. Transcribes only those moments (faster-whisper, if installed) and ranks them.
+  5. Downloads ONLY the top sections in 1080p (yt-dlp --force-keyframes-at-cuts) and cuts each into a
+     vertical Short with captions, the channel handle and the layout from channels.json (cut.py).
+  6. Writes drafts\\<channel>_<date>\\review.md and adds rows to clip-log.csv with status "cut".
+It never posts, never submits to a campaign, never logs in anywhere. Review the drafts, submit the
+ones you like to the campaign, and post only what the campaign approves.
+
+Needs, in this folder: kick_check.py, kick.env, cut.py, loudpeaks.py, channels.json.
+Installed: ffmpeg, yt-dlp (py -m pip install yt-dlp), optional faster-whisper for captions.
+"""
+import csv, datetime as dt, json, os, re, shutil, subprocess, sys, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+PY = sys.executable
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "Accept": "application/json"}
+HYPE = re.compile(r"no way|bro+\b|oh my god|what the|let'?s go|holy|crash(ing)? out|run+!?|go go|wait wait|"
+                  r"no no|\(laugh|haha|lmao|insane|crazy|yo+o+\b", re.I)
+
+def log(*m): print(dt.datetime.now().strftime("%H:%M:%S"), *m, flush=True)
+
+def opt(a, name, default=None): return a[a.index(name) + 1] if name in a else default
+
+def load_json(name, default):
+    p = os.path.join(HERE, name)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
+
+def save_json(name, data):
+    json.dump(data, open(os.path.join(HERE, name), "w", encoding="utf-8"), indent=1)
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode: raise RuntimeError(f"{os.path.basename(cmd[0])} failed: {r.stderr[-800:]}")
+    return r.stdout
+
+def ytdlp(): return [PY, "-m", "yt_dlp"]
+
+# ---------- Kick ----------
+def is_live(slug):
+    import kick_check
+    tok = kick_check.token(kick_check.env())
+    d = kick_check.get("channels", tok, slug=[slug]).get("data", [])
+    return bool(d and (d[0].get("stream") or {}).get("is_live"))
+
+def latest_vods(slug):
+    req = urllib.request.Request(f"https://kick.com/api/v2/channels/{slug}/videos", headers=UA)
+    try:
+        vids = json.load(urllib.request.urlopen(req, timeout=30))
+    except Exception as e:
+        raise RuntimeError(f"could not list {slug}'s past streams ({e}). Kick may be blocking scripts; "
+                           f"run with --vod <link from kick.com/{slug}/videos> instead.")
+    out = []
+    for v in vids:
+        uid = (v.get("video") or {}).get("uuid")
+        if uid: out.append({"id": uid, "url": f"https://kick.com/{slug}/videos/{uid}",
+                            "title": v.get("session_title", ""), "start": v.get("start_time", ""),
+                            "seconds": int((v.get("duration") or 0) / 1000),
+                            "category": ((v.get("categories") or [{}])[0] or {}).get("name", "")})
+    return out
+
+# ---------- moments ----------
+def transcribe_window(model, src, s, e, tmp):
+    wav = os.path.join(tmp, f"w_{int(s)}.wav")
+    run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-to", str(e), "-i", src, "-vn", "-ac", "1", "-ar", "16000", wav])
+    segs, _ = model.transcribe(wav, vad_filter=True)
+    return [(s + x.start, s + x.end, x.text.strip()) for x in segs if x.text.strip()]
+
+def find_moments(src, top, tmp):
+    out = run([PY, os.path.join(HERE, "loudpeaks.py"), src, "--top", str(top * 3), "--json",
+               "--min", "20", "--max", "55"])
+    cands = json.loads(out)["clips"]
+    try:
+        from faster_whisper import WhisperModel
+        model = WhisperModel("small", compute_type="int8")
+    except Exception:
+        model = None
+        log("faster-whisper not installed - drafts will have no captions (py -m pip install faster-whisper)")
+    for c in cands:
+        c["cues"] = transcribe_window(model, src, c["start"], c["end"], tmp) if model else []
+        text = " ".join(t for _, _, t in c["cues"])
+        c["text"] = text
+        c["rank"] = c["score"] + 4 * len(HYPE.findall(text)) + min(len(text.split()), 80) / 20
+    cands.sort(key=lambda c: -c["rank"])
+    return cands[:top]
+
+def write_srt(cues, start, end, path, offset):
+    """Write cues inside [start, end] (stream time) with times shifted by -offset."""
+    def f(t):
+        ms = int(round(max(0, t) * 1000))
+        return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+    n = 0
+    with open(path, "w", encoding="utf-8") as fh:
+        for s, e, t in cues:
+            words = t.split()
+            chunks = [words[i:i + 3] for i in range(0, len(words), 3)] or [[]]
+            for j, ch in enumerate(chunks):
+                a = s + (e - s) * j / len(chunks); b = s + (e - s) * (j + 1) / len(chunks)
+                a, b = max(a, start), min(b, end)
+                if b - a < 0.2 or not ch: continue
+                n += 1; fh.write(f"{n}\n{f(a - offset)} --> {f(b - offset)}\n{' '.join(ch)}\n\n")
+    return n
+
+def hms(t): return f"{int(t // 3600)}:{int(t % 3600 // 60):02}:{int(t % 60):02}"
+
+# ---------- one stream ----------
+def clip_stream(slug, cfg, url=None, local=None, title=""):
+    stamp = dt.datetime.now().strftime("%Y-%m-%d_%H%M")
+    out_dir = os.path.join(HERE, "drafts", f"{slug}_{stamp}"); tmp = os.path.join(out_dir, "_work")
+    os.makedirs(tmp, exist_ok=True)
+    top = int(cfg.get("top", 5))
+    if local:
+        low = local
+    else:
+        log("downloading a low-quality copy for listening:", url)
+        low = os.path.join(tmp, "low.%(ext)s")
+        run(ytdlp() + ["-f", "worst[height>=144]/worst", "-o", low, url])
+        low = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("low."))
+    log("finding moments...")
+    moments = find_moments(low, top, tmp)
+    rows, lines = [], [f"# Drafts: {slug} - {title or url or local}\n",
+                       f"Source: {url or local}\n", "Review each clip. Submit the good ones to the campaign; "
+                       "post only after approval.\n"]
+    for i, m in enumerate(moments, 1):
+        s, e = m["start"], m["end"]
+        name = f"{slug}_{i:02d}_{hms(s).replace(':', '-')}"
+        if local:
+            sect = local; ss, ee = s, e
+        else:
+            log(f"downloading section {i}/{len(moments)} {hms(s)}-{hms(e)}")
+            sect_t = os.path.join(tmp, f"sec{i}.%(ext)s")
+            run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
+                           "-f", "bv*[height<=1080]+ba/b", "-o", sect_t, url])
+            sect = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith(f"sec{i}."))
+            ss, ee = 0, e - s
+        srt = os.path.join(tmp, f"{name}.srt")
+        # local file: captions in stream time (cut.py re-times from --start);
+        # downloaded section: the file starts at stream time s, so shift captions by s
+        has_caps = write_srt(m["cues"], s, e, srt, 0 if local else s) > 0
+        cmd = [PY, os.path.join(HERE, "cut.py"), "short", sect, "--start", str(ss), "--end", str(ee),
+               "--out", os.path.join(out_dir, name + ".mp4")]
+        if cfg.get("cam"): cmd += ["--cam", cfg["cam"]]
+        else: cmd += ["--layout", cfg.get("layout", "blur")]
+        if cfg.get("handle"): cmd += ["--handle", cfg["handle"]]
+        if has_caps: cmd += ["--srt", srt]
+        log(f"cutting {name}")
+        run(cmd)
+        lines.append(f"\n## {i}. {name}.mp4  ({hms(s)} -> {hms(e)}, {e - s:.0f}s, rank {m['rank']:.1f})\n"
+                     f"> {m['text'][:400] or '(no transcript)'}\n")
+        rows.append([dt.date.today().isoformat(), cfg.get("campaign", slug), name + ".mp4", url or local,
+                     hms(s), hms(e), "", "cut", "", "", "", "", "", ""])
+    open(os.path.join(out_dir, "review.md"), "w", encoding="utf-8").write("".join(lines))
+    logp = os.path.join(HERE, "clip-log.csv"); new = not os.path.exists(logp)
+    with open(logp, "a", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        if new: w.writerow(["date", "campaign", "clip_file", "source_url", "source_start", "source_end", "title",
+                            "status", "draft_submitted", "approved", "platform", "post_url", "views", "paid"])
+        w.writerows(rows)
+    if "--keep-work" not in sys.argv: shutil.rmtree(tmp, ignore_errors=True)
+    log(f"done: {len(moments)} drafts in {out_dir}")
+    return out_dir
+
+# ---------- main ----------
+def main():
+    a = sys.argv[1:]
+    channels = load_json("channels.json", {})
+    if not channels: sys.exit("channels.json missing or empty - see the example in the README")
+    state = load_json("state.json", {})
+    if opt(a, "--vod") or opt(a, "--file"):
+        slug = opt(a, "--channel") or next(iter(channels))
+        clip_stream(slug, channels.get(slug, {}), url=opt(a, "--vod"), local=opt(a, "--file")); return
+    if "--once" not in a: print(__doc__); return
+    for slug, cfg in channels.items():
+        st = state.setdefault(slug, {"done": []})
+        try:
+            if is_live(slug):
+                log(f"{slug}: live - waiting for the stream to end"); st["was_live"] = True; continue
+            vods = latest_vods(slug)
+            new = [v for v in vods if v["id"] not in st["done"]]
+            allow = [c.lower() for c in cfg.get("categories", [])]
+            if allow: new = [v for v in new if any(c in v["category"].lower() for c in allow)]
+            if not st.get("initialized"):
+                st["done"] = [v["id"] for v in vods[1:]]; st["initialized"] = True  # start from the newest only
+                new = new[:1]
+            if not new: log(f"{slug}: offline, nothing new"); continue
+            v = new[0]
+            if v["seconds"] and v["seconds"] < 600: st["done"].append(v["id"]); continue
+            log(f"{slug}: new stream '{v['title'][:60]}' ({v['seconds'] // 60} min)")
+            clip_stream(slug, cfg, url=v["url"], title=v["title"])
+            st["done"].append(v["id"]); st["was_live"] = False
+        except Exception as e:
+            log(f"{slug}: ERROR {e}")
+        finally:
+            save_json("state.json", state)
+
+if __name__ == "__main__":
+    main()

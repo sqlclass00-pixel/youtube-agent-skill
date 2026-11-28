@@ -57,6 +57,16 @@ brief, then `/yt-post` (which handles pre-approval). Add a row to `campaigns/cli
 with status `cut`. Batch a VOD into 5-10
 clips and spread them: 1-3 a day per platform beats ten in an hour.
 
+## Automatic mode (Kick)
+
+`auto_clip.py --once` on a 15-minute schedule does steps 2-5 by itself for every channel in
+`channels.json`: waits while the channel is live, then downloads a low-quality copy, finds and
+transcribes the loud moments, downloads only those sections in 1080p, cuts drafts into
+`drafts/<channel>_<date>/` with `review.md`, and logs them as `cut`. It never submits or posts -
+the user reviews, submits drafts to the campaign, and posts only what is approved.
+Setup: `kick_check.py` + `kick.env` (Kick developer app, client credentials, read-only),
+`channels.json` (see `campaigns/channels.example.json`), ffmpeg, yt-dlp, faster-whisper.
+
 ## Staying monetizable
 
 YouTube's reused-content policy demonetizes raw re-uploads. Add something: captions, context text,
