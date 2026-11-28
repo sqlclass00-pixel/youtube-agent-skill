@@ -53,7 +53,8 @@ Name the blocked step and what the user can do if none can reach it.
 
 ## Quick reference
 
-- **Clip pipeline:** fetch (permission!) -> transcribe -> `loudpeaks.py vod.mp4 --srt vod.srt --top 15` + transcript reactions + chat bursts -> show top 5-10 -> user picks -> package (name + situation title, first-2s text, credit link) -> `cut.py frame` to find the facecam -> `cut.py short ... --cam x,y,w,h --srt vod.srt` -> look at a frame of each output -> `upload_youtube.py` dry run -> user says yes -> `--yes` -> log.
+- **Campaigns:** each joined campaign has `campaigns/<name>.md` (allowed source, wants, avoid, on-screen handle, bio link, pre-approval). Read it first; label every candidate FITS / RISKY / OUT against it; cut with `--handle`; if pre-approval is on, submit the draft and post ONLY after approval, then submit the live URL; track status in `campaigns/clip-log.csv` (cut -> submitted -> approved/rejected -> posted -> paid).
+- **Clip pipeline:** fetch (permission!) -> read campaign brief -> transcribe -> `loudpeaks.py vod.mp4 --srt vod.srt --top 15` + transcript reactions + chat bursts -> show top 5-10 -> user picks -> package (name + situation title, first-2s text, credit link) -> `cut.py frame` to find the facecam -> `cut.py short ... --cam x,y,w,h --srt vod.srt --handle "twitch.tv/Name"` -> look at a frame of each output -> campaign pre-approval if required -> `upload_youtube.py` dry run -> user says yes -> `--yes` -> submit post URL -> log.
 - **Own long video:** fetch/transcribe -> `deadair.py --json` -> `cut.py edl` -> chapters, SEO, package -> yt-shorts -> cut -> post.
 - **Hooks:** first 15s confirm the click, open a question, prove the payoff. Five hooks, score, keep two.
 - **Titles:** 60 chars desktop / 40 mobile; thumbnail <= 3 words and never repeats the title; a number, name or date beats adjectives.

@@ -10,10 +10,14 @@ description: >-
 
 A stream clip is a moment that works for someone who never watched the stream.
 
-## 1. Permission
+## 1. Permission and the campaign brief
 
-Clip only creators who allow it: a clipping program, a clip campaign, or their written OK. Record
-which one in the clip log. No permission, stop.
+Clip only creators who allow it: a clipping program, a clip campaign, or their written OK. No
+permission, stop.
+
+For a campaign, open `campaigns/<name>.md` (copy `campaigns/TEMPLATE.md` if it does not exist and
+fill it from the campaign page). Everything below follows it: allowed source, what they want, what
+to avoid, the on-screen handle, the bio link, whether drafts need pre-approval.
 
 ## 2. Find moments - three signals
 
@@ -30,7 +34,14 @@ A moment two signals agree on outranks one that only one signal flags.
 ## 3. Pick
 
 Each clip 15-60s, starting 2-3s before the action and ending ON the reaction, and it must make sense
-without the rest of the stream. Show the top 5-10 with timecodes, one line each, and why. The user picks.
+without the rest of the stream.
+
+**Check every candidate against the brief before showing it.** Mark each one:
+- **FITS** - matches a "They want" line (say which one).
+- **RISKY** - could read as an "Avoid" item (e.g. an argument that looks like drama bait). Say why.
+- **OUT** - breaks the brief (wrong source, forbidden topic). Drop it; do not show it as a pick.
+
+Show the top 5-10 FITS (and any RISKY, labelled) with timecodes, one line each, and why. The user picks.
 
 ## 4. Package each
 
@@ -41,7 +52,9 @@ without the rest of the stream. Show the top 5-10 with timecodes, one line each,
 
 ## 5. Cut, queue, log
 
-`../yt-cut/cut.py` with the facecam stack and captions, then `/yt-post`. Batch a VOD into 5-10
+`../yt-cut/cut.py` with the facecam stack, captions and `--handle "<on-screen handle>"` from the
+brief, then `/yt-post` (which handles pre-approval). Add a row to `campaigns/clip-log.csv` per clip
+with status `cut`. Batch a VOD into 5-10
 clips and spread them: 1-3 a day per platform beats ten in an hour.
 
 ## Staying monetizable

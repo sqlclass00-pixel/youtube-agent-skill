@@ -9,6 +9,8 @@
       python3 cut.py frame in.mp4 --at 60 --out frame.png   then look at frame.png.
   Burn captions into a Short (srt timed to the full video; it is re-timed to the clip):
     ... --srt vod.srt
+  Streamer handle on screen for the whole clip (most clipping campaigns require it):
+    ... --handle "twitch.tv/Lysium"          (optional --font path/to/font.ttf)
   Apply an edit decision list from deadair.py --json (removes the cuts, keeps the rest):
     python3 cut.py edl in.mp4 --edl cuts.json --out tight.mp4
   Grab a frame:
@@ -63,6 +65,20 @@ def sub_filter(path):
     return (f"subtitles='{p}':force_style='FontName=Arial,Fontsize=13,Bold=1,PrimaryColour=&H00FFFFFF,"
             f"OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=55'")
 
+def font_arg(a):
+    f = opt(a, "--font")
+    if not f:
+        for c in ("C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+            if os.path.exists(c): f = c; break
+    if not f: return "font=Sans"
+    return "fontfile='" + f.replace("\\", "/").replace(":", "\\:") + "'"
+
+def handle_filter(a, text):
+    t = text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019")
+    return (f"drawtext={font_arg(a)}:text='{t}':fontsize=54:fontcolor=white:borderw=4:bordercolor=black:"
+            f"box=1:boxcolor=black@0.35:boxborderw=14:x=(w-text_w)/2:y=70")
+
 def enc(a):
     return ["-c:v", "libx264", "-preset", opt(a, "--preset", "veryfast"), "-crf", opt(a, "--crf", "20"),
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]
@@ -89,6 +105,8 @@ def short(a, src):
         fd, tmp_srt = tempfile.mkstemp(suffix=".srt"); os.close(fd)
         if retime_srt(opt(a, "--srt"), start, end, tmp_srt):
             vf += f";[v0]{sub_filter(tmp_srt)}[v1]"; last = "v1"
+    if opt(a, "--handle"):
+        vf += f";[{last}]{handle_filter(a, opt(a, '--handle'))}[vh]"; last = "vh"
     cmd = ["ffmpeg", "-y", "-hide_banner", "-ss", str(start), "-to", str(end), "-i", src,
            "-filter_complex", vf, "-map", f"[{last}]"]
     if info["audio"]: cmd += ["-map", "0:a:0"]

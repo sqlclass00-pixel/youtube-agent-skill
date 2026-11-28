@@ -13,6 +13,22 @@ description: >-
 Before each upload, show: file, platform, title, description, visibility, publish time. Get a yes
 for that item. "Post all 5" counts once the user has seen all 5. Never post anything unseen.
 
+## Campaign clips: approval first
+
+If `campaigns/<name>.md` says **Pre-approval: yes**, nothing gets posted until the campaign approves it:
+
+1. **Check the draft against the brief:** on-screen handle present for the whole clip, description
+   uses the brief's template, bio link set on the posting account, moment matches "They want" and
+   nothing in "Avoid".
+2. **Submit the draft** on the campaign page (the user does this, or Claude fills the form in the
+   user's browser and stops at Submit for the user's yes). Log status `submitted`.
+3. **Wait.** Status stays `submitted` until the campaign approves. Rejected: log `rejected` with the
+   reason, fix or drop - never post a rejected clip.
+4. **Approved:** log `approved`, then post (the gate below still applies).
+5. **Submit the live post URL** back to the campaign so views are counted. Log `posted`.
+
+Statuses in `campaigns/clip-log.csv`: cut -> submitted -> approved | rejected -> posted -> paid.
+
 ## YouTube - API script (the user's own computer)
 
 ```bash
@@ -33,8 +49,8 @@ browser. Fill everything in, then stop at the final Publish / Schedule button fo
 
 ## The log
 
-One row per post: date, platform, file, title, URL, source creator, permission source. Keep it in a
-sheet or CSV the user owns.
+`campaigns/clip-log.csv` - one row per clip: date, campaign, file, source and timecodes, title,
+status, draft submitted, approved, platform, post URL, views, paid. Update the status at each step.
 
 ## The gate
 
