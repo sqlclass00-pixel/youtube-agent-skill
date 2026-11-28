@@ -13,7 +13,10 @@ What one run does, per channel in channels.json:
   5. Downloads ONLY the top sections in 1080p (yt-dlp --force-keyframes-at-cuts) and cuts each into a
      vertical Short with captions, the channel handle and the layout from channels.json (cut.py).
   6. Writes drafts\\<channel>_<date>\\review.md and adds rows to clip-log.csv with status "cut".
-It never posts, never submits to a campaign, never logs in anywhere. Review the drafts, submit the
+  7. If channels.json has "youtube": "private" for the channel, uploads each draft to YOUR YouTube as
+     PRIVATE (nobody can see it) with upload_youtube.py, status "uploaded-private". Making a video
+     public stays a separate step, done only after the campaign approves it.
+It never makes anything public, never submits to a campaign, never logs in anywhere. Review the drafts, submit the
 ones you like to the campaign, and post only what the campaign approves.
 
 Needs, in this folder: kick_check.py, kick.env, cut.py, loudpeaks.py, channels.json.
@@ -112,6 +115,24 @@ def write_srt(cues, start, end, path, offset):
                 n += 1; fh.write(f"{n}\n{f(a - offset)} --> {f(b - offset)}\n{' '.join(ch)}\n\n")
     return n
 
+def upload_private(cfg, slug, stream_title, out_dir, name, i):
+    """Upload one draft as PRIVATE. Never public: publishing happens only after campaign approval."""
+    title = (cfg.get("title_template") or "{handle_name} - GTA moment #{n}").format(
+        handle_name=slug.capitalize(), n=i, stream=stream_title[:60])[:100]
+    desc = cfg.get("description", "")
+    dpath = os.path.join(out_dir, "_work", name + ".desc.txt")
+    open(dpath, "w", encoding="utf-8").write(desc)
+    try:
+        out = run([PY, os.path.join(HERE, "upload_youtube.py"), os.path.join(out_dir, name + ".mp4"),
+                   "--title", title, "--description-file", dpath, "--tags", ",".join(cfg.get("tags", [])),
+                   "--privacy", "private", "--yes"])
+        url = json.loads(out.strip().splitlines()[-1]).get("url", "")
+        log(f"uploaded {name} as PRIVATE: {url}")
+        return url
+    except Exception as e:
+        log(f"upload of {name} failed (draft kept): {e}")
+        return ""
+
 def hms(t): return f"{int(t // 3600)}:{int(t % 3600 // 60):02}:{int(t % 60):02}"
 
 # ---------- one stream ----------
@@ -156,10 +177,14 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
         if has_caps: cmd += ["--srt", srt]
         log(f"cutting {name}")
         run(cmd)
+        yt = ""
+        if cfg.get("youtube") == "private":
+            yt = upload_private(cfg, slug, title, out_dir, name, i)
         lines.append(f"\n## {i}. {name}.mp4  ({hms(s)} -> {hms(e)}, {e - s:.0f}s, rank {m['rank']:.1f})\n"
-                     f"> {m['text'][:400] or '(no transcript)'}\n")
+                     f"> {m['text'][:400] or '(no transcript)'}\n" + (f"YouTube (private): {yt}\n" if yt else ""))
         rows.append([dt.date.today().isoformat(), cfg.get("campaign", slug), name + ".mp4", url or local,
-                     hms(s), hms(e), "", "cut", "", "", "", "", "", ""])
+                     hms(s), hms(e), "", "uploaded-private" if yt else "cut", "", "",
+                     "youtube" if yt else "", yt, "", ""])
     open(os.path.join(out_dir, "review.md"), "w", encoding="utf-8").write("".join(lines))
     logp = os.path.join(HERE, "clip-log.csv"); new = not os.path.exists(logp)
     with open(logp, "a", newline="", encoding="utf-8") as fh:
