@@ -5,7 +5,7 @@ description: Run a YouTube channel end to end: scripts, titles/thumbnails, edits
 
 # youtube-agent
 
-All the YouTube modes in one skill for Claude.ai. Source and scripts: https://github.com/sqlclass00-pixel/youtube-agent-skill (fork of Jake Schincariol's MIT-licensed youtube-agent-skill, extended with fetch / transcribe / cut / clip / post). Each mode below matches a folder in `skills/` of that repo, which holds its full instructions.
+All the YouTube modes in one skill for Claude.ai. Source and scripts: https://github.com/sqlclass00-pixel/youtube-agent-skill, branch `clipping-automation` (the stable clipping setup; other automations live on their own branches) (fork of Jake Schincariol's MIT-licensed youtube-agent-skill, extended with fetch / transcribe / cut / clip / post). Each mode below matches a folder in `skills/` of that repo, which holds its full instructions.
 
 ## Shared rules
 
@@ -17,7 +17,7 @@ All the YouTube modes in one skill for Claude.ai. Source and scripts: https://gi
 ## Getting the scripts
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/sqlclass00-pixel/youtube-agent-skill /tmp/yt-agent-src
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 -b clipping-automation https://github.com/sqlclass00-pixel/youtube-agent-skill /tmp/yt-agent-src
 cat /tmp/yt-agent-src/skills/<mode>/SKILL.md          # read the mode's full instructions before running it
 python3 -I /tmp/yt-agent-src/skills/<mode>/<script>.py ...   # run from another directory, user files as args
 ```

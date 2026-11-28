@@ -1,5 +1,8 @@
 # The YouTube agent skill (sqlclass00-pixel edition)
 
+> **Branch `clipping-automation`** - the stable GTA/stream clipping setup the Claude skill runs from.
+> Build new automations on their own branches from `main`; merge here only once they are tested.
+
 > Fork of [Jake Schincariol's youtube-agent-skill](https://github.com/jakeschincariol/youtube-agent-skill) (MIT).
 > This fork adds four skills that do the production work, not just the writing:
 >
