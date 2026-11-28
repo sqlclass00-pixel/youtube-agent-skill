@@ -1,5 +1,10 @@
 # The YouTube agent skill (sqlclass00-pixel edition)
 
+> **Branches:** `main` is the starting point for new automations. The working clipping setup lives on
+> [`clipping-automation`](../../tree/clipping-automation) and stays untouched while new work happens.
+> New automation: `git checkout main && git checkout -b automation-<name>`, build and test it there,
+> merge it only when it works.
+
 > Fork of [Jake Schincariol's youtube-agent-skill](https://github.com/jakeschincariol/youtube-agent-skill) (MIT).
 > This fork adds four skills that do the production work, not just the writing:
 >
