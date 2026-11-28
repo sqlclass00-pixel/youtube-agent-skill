@@ -1,3 +1,19 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# never commit logins or keys
+client_secret*.json
+token*.json
+*.pem
+.env
+
+# never commit media
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.png
+!docs/**/*.png

@@ -1,4 +1,23 @@
-# The YouTube agent skill
+# The YouTube agent skill (sqlclass00-pixel edition)
+
+> Fork of [Jake Schincariol's youtube-agent-skill](https://github.com/jakeschincariol/youtube-agent-skill) (MIT).
+> This fork adds four skills that do the production work, not just the writing:
+>
+> | command | what it does |
+> | --- | --- |
+> | `/yt-fetch` | Downloads a VOD (yt-dlp) and transcribes it to .srt (`transcribe.py`, faster-whisper). |
+> | `/yt-clip` | GTA RP / stream clipping: ranks moments by audio peaks (`loudpeaks.py`), transcript and chat, then packages each clip. |
+> | `/yt-cut` | Cuts real files with ffmpeg (`cut.py`): 9:16 Shorts, facecam-over-gameplay stack, burned-in captions, applying an edit list. |
+> | `/yt-post` | Uploads and schedules to YouTube (`upload_youtube.py`, dry run unless `--yes`) or via browser to TikTok/Instagram/Facebook, and logs each post. |
+>
+> **Posting still needs your yes.** Every upload is shown first; the script uploads nothing without `--yes`.
+> **Clip only creators who allow it.** **Never commit `client_secret.json` or `token.json`** - `.gitignore` blocks them.
+>
+> Claude.ai (chat) users: save [`claude-ai/youtube-agent/SKILL.md`](claude-ai/youtube-agent/SKILL.md) as a skill; it pulls the scripts from this repo when needed.
+> Install in Claude Code: `/plugin marketplace add sqlclass00-pixel/youtube-agent-skill` then `/plugin install youtube-agent`.
+> Extra requirements for the new skills: ffmpeg; optionally `pip install yt-dlp faster-whisper google-api-python-client google-auth-oauthlib`.
+
+---
 
 Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
 connect.
@@ -11,14 +30,15 @@ transcript into an edit decision list. One finds the Shorts already hiding insid
 goes and finds what is working in your niche and ranks it by how far each video beat its own
 channel, not by how big the channel is.
 
-**Nothing gets published until you do it.** These skills write. You upload.
+**Nothing gets published without your yes.** The original eleven write; in this fork `/yt-post` can
+upload, but only after you approve each item.
 
 ## Install
 
 Paste this into Claude:
 
 ```
-https://github.com/Jakeschincariol/youtube-agent-skill
+https://github.com/sqlclass00-pixel/youtube-agent-skill
 
 Install this skill, then confirm /yt-script works.
 ```
@@ -26,14 +46,14 @@ Install this skill, then confirm /yt-script works.
 Or do it yourself, in Claude Code:
 
 ```bash
-git clone https://github.com/Jakeschincariol/youtube-agent-skill.git
+git clone https://github.com/sqlclass00-pixel/youtube-agent-skill.git
 cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/
 ```
 
 Or as a plugin:
 
 ```
-/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin marketplace add sqlclass00-pixel/youtube-agent-skill
 /plugin install youtube-agent
 ```
 
@@ -81,10 +101,11 @@ python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own
 
 The part most packs leave out.
 
-**It does not publish.** YouTube's Data API would allow it with your own OAuth, which makes this
+**The original eleven do not publish.** YouTube's Data API would allow it with your own OAuth, which makes this
 pack different from the LinkedIn and Instagram ones, where posting is not available at all. It is
 still not built here: every skill ends in a block you copy and a question — ship it, or change it?
 Anything that claims to run your channel unattended should be read with that distinction in mind.
+This fork's `/yt-post` adds uploading, behind a dry run and an explicit `--yes` for every video.
 
 **`hookscore.py` is a heuristic, not a predictor.** The panel was built and calibrated against 74
 real short-form hooks (the first 15 seconds of auto-captions, top-8 and bottom-8 by views across
