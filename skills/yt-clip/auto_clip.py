@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""auto_clip.py - watch Kick channels and turn each finished stream into draft Shorts.
+"""auto_clip.py - watch streamers' YouTube stream uploads and turn each new one into draft Shorts.
 
     py auto_clip.py --once                  # one check of every channel in channels.json (use this on a schedule)
-    py auto_clip.py --vod https://kick.com/lysium/videos/<id> --channel lysium   # clip one VOD now
+    py auto_clip.py --vod https://www.youtube.com/watch?v=<id> --channel lysium   # clip one stream now
     py auto_clip.py --file stream.mp4 --channel lysium                          # clip a local file (testing)
 
 What one run does, per channel in channels.json:
-  1. Asks Kick (your app key in kick.env, via kick_check.py) whether the channel is live. Live -> wait.
-  2. Offline -> finds the newest past stream it has not clipped yet.
+  1. If the channel has "kick" set, asks Kick's official API (your app key in kick.env, via
+     kick_check.py) whether it is live. Live -> wait until the stream ends.
+  2. Lists the newest uploads on the streamer's YouTube Live tab ("youtube_channel_id") and picks the
+     newest finished stream (longer than "min_minutes") it has not clipped yet.
+     Kick recordings are NOT downloaded: Kick blocks scripts from doing that, and we respect it.
   3. Downloads a LOW-QUALITY copy (for audio), finds the loud moments (loudpeaks.py).
   4. Transcribes only those moments (faster-whisper, if installed) and ranks them.
   5. Downloads ONLY the top sections in 1080p (yt-dlp --force-keyframes-at-cuts) and cuts each into a
@@ -19,8 +22,9 @@ What one run does, per channel in channels.json:
 It never makes anything public, never submits to a campaign, never logs in anywhere. Review the drafts, submit the
 ones you like to the campaign, and post only what the campaign approves.
 
-Needs, in this folder: kick_check.py, kick.env, cut.py, loudpeaks.py, channels.json.
-Installed: ffmpeg, yt-dlp (py -m pip install yt-dlp), optional faster-whisper for captions.
+Needs, in this folder: cut.py, loudpeaks.py, channels.json, upload_youtube.py (+ client_secret.json)
+and, only for the Kick live check, kick_check.py + kick.env.
+Installed: ffmpeg, yt-dlp, faster-whisper (captions):  py -m pip install -U yt-dlp faster-whisper
 """
 import csv, datetime as dt, json, os, re, shutil, subprocess, sys, urllib.request
 
@@ -52,26 +56,31 @@ def ytdlp(): return [PY, "-m", "yt_dlp"]
 
 # ---------- Kick ----------
 def is_live(slug):
-    import kick_check
-    tok = kick_check.token(kick_check.env())
-    d = kick_check.get("channels", tok, slug=[slug]).get("data", [])
-    return bool(d and (d[0].get("stream") or {}).get("is_live"))
-
-def latest_vods(slug):
-    req = urllib.request.Request(f"https://kick.com/api/v2/channels/{slug}/videos", headers=UA)
+    """Kick official API live check. Any problem -> treat as not live (never blocks the run)."""
     try:
-        vids = json.load(urllib.request.urlopen(req, timeout=30))
-    except Exception as e:
-        raise RuntimeError(f"could not list {slug}'s past streams ({e}). Kick may be blocking scripts; "
-                           f"run with --vod <link from kick.com/{slug}/videos> instead.")
-    out = []
-    for v in vids:
-        uid = (v.get("video") or {}).get("uuid")
-        if uid: out.append({"id": uid, "url": f"https://kick.com/{slug}/videos/{uid}",
-                            "title": v.get("session_title", ""), "start": v.get("start_time", ""),
-                            "seconds": int((v.get("duration") or 0) / 1000),
-                            "category": ((v.get("categories") or [{}])[0] or {}).get("name", "")})
-    return out
+        import kick_check
+        tok = kick_check.token(kick_check.env())
+        d = kick_check.get("channels", tok, slug=[slug]).get("data", [])
+        return bool(d and (d[0].get("stream") or {}).get("is_live"))
+    except (Exception, SystemExit) as e:
+        log(f"kick live check skipped ({e})")
+        return False
+
+def youtube_streams(channel_id, n=6):
+    """Newest finished streams on the channel's YouTube Live tab, via yt-dlp (no login)."""
+    out = run(ytdlp() + ["--flat-playlist", "--playlist-end", str(n), "--print",
+                         "%(id)s\t%(duration)s\t%(live_status)s\t%(title)s",
+                         f"https://www.youtube.com/channel/{channel_id}/streams"])
+    vids = []
+    for line in out.splitlines():
+        parts = line.split("\t", 3)
+        if len(parts) < 4: continue
+        vid, dur, status, title = parts
+        if status in ("is_live", "is_upcoming", "post_live"): continue  # not finished processing yet
+        try: secs = int(float(dur))
+        except ValueError: secs = 0
+        vids.append({"id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": title, "seconds": secs})
+    return vids
 
 # ---------- moments ----------
 def transcribe_window(model, src, s, e, tmp):
@@ -144,9 +153,9 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
     if local:
         low = local
     else:
-        log("downloading a low-quality copy for listening:", url)
-        low = os.path.join(tmp, "low.%(ext)s")
-        run(ytdlp() + ["-f", "worst[height>=144]/worst", "-o", low, url])
+        log("downloading the audio for listening:", url)
+        low = os.path.join(tmp, "low.%(ext)s")  # audio only: small and fast
+        run(ytdlp() + ["-f", "ba[abr<=80]/ba/worst", "-o", low, url])
         low = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("low."))
     log("finding moments...")
     moments = find_moments(low, top, tmp)
@@ -209,21 +218,23 @@ def main():
     for slug, cfg in channels.items():
         st = state.setdefault(slug, {"done": []})
         try:
-            if is_live(slug):
-                log(f"{slug}: live - waiting for the stream to end"); st["was_live"] = True; continue
-            vods = latest_vods(slug)
-            new = [v for v in vods if v["id"] not in st["done"]]
-            allow = [c.lower() for c in cfg.get("categories", [])]
-            if allow: new = [v for v in new if any(c in v["category"].lower() for c in allow)]
+            if cfg.get("kick") and is_live(cfg["kick"]):
+                log(f"{slug}: live on Kick - waiting for the stream to end"); continue
+            if not cfg.get("youtube_channel_id"):
+                log(f"{slug}: no youtube_channel_id in channels.json - skipped"); continue
+            vods = youtube_streams(cfg["youtube_channel_id"])
             if not st.get("initialized"):
-                st["done"] = [v["id"] for v in vods[1:]]; st["initialized"] = True  # start from the newest only
-                new = new[:1]
-            if not new: log(f"{slug}: offline, nothing new"); continue
+                # first run: only the newest stream counts as new, older ones are marked done
+                st["done"] = [v["id"] for v in vods[1:]]; st["initialized"] = True
+            min_s = int(cfg.get("min_minutes", 30)) * 60
+            words = [w.lower() for w in cfg.get("title_must_include", [])]
+            new = [v for v in vods if v["id"] not in st["done"] and v["seconds"] >= min_s
+                   and (not words or any(w in v["title"].lower() for w in words))]
+            if not new: log(f"{slug}: nothing new"); continue
             v = new[0]
-            if v["seconds"] and v["seconds"] < 600: st["done"].append(v["id"]); continue
             log(f"{slug}: new stream '{v['title'][:60]}' ({v['seconds'] // 60} min)")
             clip_stream(slug, cfg, url=v["url"], title=v["title"])
-            st["done"].append(v["id"]); st["was_live"] = False
+            st["done"].append(v["id"])
         except Exception as e:
             log(f"{slug}: ERROR {e}")
         finally:

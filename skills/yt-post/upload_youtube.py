@@ -17,7 +17,8 @@ One-time setup (on your own computer, never in a shared folder):
   First run opens a browser to sign in; the token is saved to token.json (same folder) and reused.
 NEVER commit client_secret.json or token.json. The repo .gitignore blocks them.
 
-Quota: default 10,000 units/day; one upload costs about 1,600, so ~6 uploads a day.
+Quota: check Google Cloud -> APIs & Services -> YouTube Data API v3 -> Quotas (current docs list
+100 uploads/day by default). Uploads from unverified projects may be locked to private until audited.
 """
 import json, os, sys
 

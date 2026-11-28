@@ -1,10 +1,12 @@
 {
   "lysium": {
+    "youtube_channel_id": "UCibd5_BfQI94ClVAYvndQcA",
+    "kick": "lysium",
+    "min_minutes": 30,
     "handle": "twitch.tv/Lysium",
     "campaign": "lysium",
     "top": 5,
     "layout": "blur",
-    "categories": ["Grand Theft Auto"],
     "youtube": "private",
     "title_template": "Lysium - GTA moment #{n}",
     "description": "Benji Ramos (Lysium)\nWatch live: twitch.tv/Lysium - kick.com/lysium\n#gta6 #gtarp #nopixel #lysium #benjiramos",

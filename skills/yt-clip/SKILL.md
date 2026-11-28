@@ -57,15 +57,18 @@ brief, then `/yt-post` (which handles pre-approval). Add a row to `campaigns/cli
 with status `cut`. Batch a VOD into 5-10
 clips and spread them: 1-3 a day per platform beats ten in an hour.
 
-## Automatic mode (Kick)
+## Automatic mode
 
 `auto_clip.py --once` on a 15-minute schedule does steps 2-5 by itself for every channel in
-`channels.json`: waits while the channel is live, then downloads a low-quality copy, finds and
-transcribes the loud moments, downloads only those sections in 1080p, cuts drafts into
-`drafts/<channel>_<date>/` with `review.md`, and logs them as `cut`. It never submits or posts -
-the user reviews, submits drafts to the campaign, and posts only what is approved.
-Setup: `kick_check.py` + `kick.env` (Kick developer app, client credentials, read-only),
-`channels.json` (see `campaigns/channels.example.json`), ffmpeg, yt-dlp, faster-whisper.
+`channels.json`: optional Kick live check through the official API (`kick_check.py` + `kick.env`,
+read-only app), then the newest finished stream on the streamer's **YouTube Live tab**
+(`youtube_channel_id`), audio-only download, loud moments + transcript, 1080p sections only, drafts
+into `drafts/<channel>_<date>/` with `review.md`, optional upload to the user's YouTube as
+**private** (`"youtube": "private"`). It never makes anything public, never submits to a campaign.
+
+**Do not download Kick recordings with scripts.** Kick blocks automated downloads; do not work
+around that (no browser impersonation). Use the streamer's YouTube uploads, a campaign-provided
+source folder, or a file the user downloaded through Kick's own interface (`--file`).
 
 ## Staying monetizable
 
