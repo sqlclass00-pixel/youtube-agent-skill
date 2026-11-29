@@ -97,7 +97,12 @@ def youtube_streams(channel_id, n=6):
 def transcribe_window(model, src, s, e, tmp):
     wav = os.path.join(tmp, f"w_{int(s)}.wav")
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-to", str(e), "-i", src, "-vn", "-ac", "1", "-ar", "16000", wav])
-    segs, _ = model.transcribe(wav, vad_filter=True)
+    # hand the model the samples directly: faster-whisper's own file reader depends on PyAV,
+    # whose newer versions break it (open() got an unexpected keyword argument 'metadata_errors')
+    import wave, numpy as np
+    with wave.open(wav, "rb") as w:
+        audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768.0
+    segs, _ = model.transcribe(audio, vad_filter=True)
     return [(s + x.start, s + x.end, x.text.strip()) for x in segs if x.text.strip()]
 
 def find_moments(src, top, tmp):
