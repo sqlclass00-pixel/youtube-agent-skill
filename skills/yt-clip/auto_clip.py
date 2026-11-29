@@ -158,6 +158,30 @@ def upload_private(cfg, slug, stream_title, out_dir, name, i):
         log(f"upload of {name} failed (draft kept): {e}")
         return ""
 
+def pcm(path, start=None, length=None, rate=8000):
+    import numpy as np
+    cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(start)] if start is not None else []) + ["-i", path]
+    cmd += (["-t", str(length)] if length else []) + ["-vn", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32)
+
+def align_section(section, full_audio, s, rate=8000):
+    """Stream time at which the downloaded section starts, found by matching its sound against the
+    full stream audio around s. Returns None if no clear match."""
+    import numpy as np
+    look = 40.0                                     # search from 40 s before s to 5 s after
+    ref = pcm(full_audio, max(0, s - look), look + 25, rate)
+    probe = pcm(section, 0, 15, rate)
+    if len(probe) < rate * 3 or len(ref) < len(probe): return None
+    probe = probe - probe.mean(); ref = ref - ref.mean()
+    n = 1 << int(np.ceil(np.log2(len(ref) + len(probe))))
+    corr = np.fft.irfft(np.fft.rfft(ref, n) * np.conj(np.fft.rfft(probe, n)), n)[:len(ref) - len(probe) + 1]
+    win = np.convolve(ref * ref, np.ones(len(probe)), "valid")[:len(corr)]
+    score = corr / (np.sqrt(win * float((probe * probe).sum())) + 1e-9)
+    k = int(score.argmax())
+    if score[k] < 0.5: return None
+    return max(0, s - look) + k / rate
+
 def download_sections(url, moments, tmp, cfg):
     """Download only the chosen moments, several at once. A section that fails or takes longer than
     "section_timeout_min" (default 25) is skipped, so one stuck download never blocks the run."""
@@ -167,7 +191,9 @@ def download_sections(url, moments, tmp, cfg):
     def one(i, m):
         s, e = m["start"], m["end"]
         try:
-            out = run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
+            # no --force-keyframes-at-cuts: with YouTube it produced empty files. The section then starts
+            # a few seconds early (at a keyframe); align_section() finds exactly where.
+            out = run(ytdlp() + ["--download-sections", f"*{s}-{e + 3}",
                                  "-f", f"bv*[height<={height}]+ba/b[height<={height}]/b",
                                  "--merge-output-format", "mp4", "--print", "after_move:filepath",
                                  "-o", os.path.join(tmp, f"sec{i}.%(ext)s"), url], timeout=limit)
@@ -177,6 +203,7 @@ def download_sections(url, moments, tmp, cfg):
             dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                              "-of", "csv=p=0", f]).strip() or 0)
             if dur < (e - s) * 0.8: raise RuntimeError(f"section is incomplete ({dur:.0f}s of {e - s:.0f}s)")
+            if os.path.getsize(f) < 100_000: raise RuntimeError(f"section file is empty ({os.path.getsize(f)} bytes)")
             log(f"section {i}/{len(moments)} downloaded ({hms(s)}-{hms(e)})")
             return i, f
         except subprocess.TimeoutExpired:
@@ -225,11 +252,14 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
             sect = sections.get(i)
             if not sect:
                 log(f"skipping moment {i}: its section did not download"); continue
-            ss, ee = 0, e - s
+            t0 = align_section(sect, low, s)
+            if t0 is None:
+                log(f"skipping moment {i}: could not line the section up with the stream"); continue
+            ss, ee = s - t0, e - t0
         srt = os.path.join(tmp, f"{name}.srt")
         # local file: captions in stream time (cut.py re-times from --start);
-        # downloaded section: the file starts at stream time s, so shift captions by s
-        has_caps = write_srt(m["cues"], s, e, srt, 0 if local else s) > 0
+        # downloaded section: the file starts at stream time t0, so shift captions by t0
+        has_caps = write_srt(m["cues"], s, e, srt, 0 if local else t0) > 0
         cmd = [PY, os.path.join(HERE, "cut.py"), "short", sect, "--start", str(ss), "--end", str(ee),
                "--out", os.path.join(out_dir, name + ".mp4")]
         if cfg.get("cam"): cmd += ["--cam", cfg["cam"]]
