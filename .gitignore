@@ -23,3 +23,5 @@ kick.env
 state.json
 drafts/
 *.webm
+watcher.lock
+watcher.log

@@ -52,7 +52,7 @@ def run(cmd, **kw):
     if r.returncode: raise RuntimeError(f"{os.path.basename(cmd[0])} failed: {r.stderr[-800:]}")
     return r.stdout
 
-def ytdlp(): return [PY, "-m", "yt_dlp"]
+def ytdlp(): return [PY, "-m", "yt_dlp", "--socket-timeout", "30", "--retries", "5", "--no-part"]
 
 # ---------- Kick ----------
 def is_live(slug):
@@ -215,6 +215,17 @@ def main():
         slug = opt(a, "--channel") or next(iter(channels))
         clip_stream(slug, channels.get(slug, {}), url=opt(a, "--vod"), local=opt(a, "--file")); return
     if "--once" not in a: print(__doc__); return
+    lock = os.path.join(HERE, "watcher.lock")
+    if os.path.exists(lock) and dt.datetime.now().timestamp() - os.path.getmtime(lock) < 6 * 3600:
+        log("another run is still working - skipping this one"); return
+    open(lock, "w").write(str(os.getpid()))
+    try:
+        check_channels(channels, state)
+    finally:
+        try: os.remove(lock)
+        except OSError: pass
+
+def check_channels(channels, state):
     for slug, cfg in channels.items():
         st = state.setdefault(slug, {"done": []})
         try:
