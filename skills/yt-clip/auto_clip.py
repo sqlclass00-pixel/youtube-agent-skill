@@ -167,11 +167,16 @@ def download_sections(url, moments, tmp, cfg):
     def one(i, m):
         s, e = m["start"], m["end"]
         try:
-            run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
-                           "-f", f"bv*[height<={height}]+ba/b[height<={height}]/b",
-                           "-o", os.path.join(tmp, f"sec{i}.%(ext)s"), url], timeout=limit)
-            f = next(os.path.join(tmp, x) for x in os.listdir(tmp)
-                     if x.startswith(f"sec{i}.") and not x.endswith((".part", ".ytdl")))
+            out = run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
+                                 "-f", f"bv*[height<={height}]+ba/b[height<={height}]/b",
+                                 "--merge-output-format", "mp4", "--print", "after_move:filepath",
+                                 "-o", os.path.join(tmp, f"sec{i}.%(ext)s"), url], timeout=limit)
+            # the file yt-dlp says it finished - never a leftover or half-written piece
+            f = [l.strip() for l in out.splitlines() if l.strip()][-1]
+            if not os.path.exists(f): raise RuntimeError(f"yt-dlp reported {f} but it is not there")
+            dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                             "-of", "csv=p=0", f]).strip() or 0)
+            if dur < (e - s) * 0.8: raise RuntimeError(f"section is incomplete ({dur:.0f}s of {e - s:.0f}s)")
             log(f"section {i}/{len(moments)} downloaded ({hms(s)}-{hms(e)})")
             return i, f
         except subprocess.TimeoutExpired:
