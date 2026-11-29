@@ -77,6 +77,15 @@ def is_live(slug):
         log(f"kick live check skipped ({e})")
         return False
 
+def youtube_ready(url):
+    """False while YouTube is still processing a just-ended stream (live_status post_live): then
+    downloads crawl and seeking into the middle returns broken pieces."""
+    try:
+        st = run(ytdlp() + ["--skip-download", "--print", "%(live_status)s", url]).strip().splitlines()[-1]
+    except Exception as e:
+        log(f"could not check {url} ({str(e)[-200:]}) - will try later"); return False
+    return st not in ("post_live", "is_live", "is_upcoming")
+
 def youtube_streams(channel_id, n=6):
     """Newest finished streams on the channel's YouTube Live tab, via yt-dlp (no login)."""
     out = run(ytdlp() + ["--flat-playlist", "--playlist-end", str(n), "--print",
@@ -295,6 +304,8 @@ def main():
     state = load_json("state.json", {})
     if opt(a, "--vod") or opt(a, "--file"):
         slug = opt(a, "--channel") or next(iter(channels))
+        if opt(a, "--vod") and "youtube" in opt(a, "--vod") and not youtube_ready(opt(a, "--vod")):
+            log("YouTube is still processing this stream - try again in a few hours"); return
         clip_stream(slug, channels.get(slug, {}), url=opt(a, "--vod"), local=opt(a, "--file")); return
     if "--once" not in a: print(__doc__); return
     lock = os.path.join(HERE, "watcher.lock")
@@ -326,6 +337,9 @@ def check_channels(channels, state):
                    and (not words or any(w in v["title"].lower() for w in words))]
             if not new: log(f"{slug}: nothing new"); continue
             v = new[0]
+            if not youtube_ready(v["url"]):
+                log(f"{slug}: '{v['title'][:50]}' is still being processed by YouTube - will try again later")
+                continue
             log(f"{slug}: new stream '{v['title'][:60]}' ({v['seconds'] // 60} min)")
             clip_stream(slug, cfg, url=v["url"], title=v["title"])
             st["done"].append(v["id"])
