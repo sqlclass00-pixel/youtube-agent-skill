@@ -36,6 +36,17 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 HYPE = re.compile(r"no way|bro+\b|oh my god|what the|let'?s go|holy|crash(ing)? out|run+!?|go go|wait wait|"
                   r"no no|\(laugh|haha|lmao|insane|crazy|yo+o+\b", re.I)
 
+def pid_alive(pid):
+    """True if the process that wrote the lock is still running (stale locks are ignored)."""
+    if not pid.isdigit(): return False
+    if os.name == "nt":
+        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True)
+        return pid in r.stdout
+    try:
+        os.kill(int(pid), 0); return True
+    except OSError:
+        return False
+
 def log(*m): print(dt.datetime.now().strftime("%H:%M:%S"), *m, flush=True)
 
 def opt(a, name, default=None): return a[a.index(name) + 1] if name in a else default
@@ -216,7 +227,8 @@ def main():
         clip_stream(slug, channels.get(slug, {}), url=opt(a, "--vod"), local=opt(a, "--file")); return
     if "--once" not in a: print(__doc__); return
     lock = os.path.join(HERE, "watcher.lock")
-    if os.path.exists(lock) and dt.datetime.now().timestamp() - os.path.getmtime(lock) < 6 * 3600:
+    if os.path.exists(lock) and dt.datetime.now().timestamp() - os.path.getmtime(lock) < 6 * 3600 \
+            and pid_alive(open(lock).read().strip()):
         log("another run is still working - skipping this one"); return
     open(lock, "w").write(str(os.getpid()))
     try:
