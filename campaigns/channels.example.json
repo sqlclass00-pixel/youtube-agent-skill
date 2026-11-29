@@ -10,6 +10,14 @@
     "youtube": "private",
     "title_template": "Lysium - GTA moment #{n}",
     "description": "Benji Ramos (Lysium)\nWatch live: twitch.tv/Lysium - kick.com/lysium\n#gta6 #gtarp #nopixel #lysium #benjiramos",
-    "tags": ["gta6", "gta rp", "nopixel", "lysium", "benji ramos"]
+    "tags": [
+      "gta6",
+      "gta rp",
+      "nopixel",
+      "lysium",
+      "benji ramos"
+    ],
+    "skip_first_minutes": 30,
+    "min_gap_minutes": 10
   }
 }

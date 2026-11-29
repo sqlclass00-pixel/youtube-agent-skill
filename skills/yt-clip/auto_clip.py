@@ -47,6 +47,9 @@ def pid_alive(pid):
     except OSError:
         return False
 
+ACTION = re.compile(r"cops?|police|shoot|shot|gun|chase|run(ning)?|crash|rob|bank|heist|jail|"
+                    r"cuffs?|arrest|ambush|fight|dead|down him|swat|getaway", re.I)
+
 def log(*m): print(dt.datetime.now().strftime("%H:%M:%S"), *m, flush=True)
 
 def opt(a, name, default=None): return a[a.index(name) + 1] if name in a else default
@@ -114,10 +117,17 @@ def transcribe_window(model, src, s, e, tmp):
     segs, _ = model.transcribe(audio, vad_filter=True)
     return [(s + x.start, s + x.end, x.text.strip()) for x in segs if x.text.strip()]
 
-def find_moments(src, top, tmp):
-    out = run([PY, os.path.join(HERE, "loudpeaks.py"), src, "--top", str(top * 3), "--json",
+def find_moments(src, top, tmp, cfg=None):
+    """Loudest moments -> drop the stream's opening chat part -> transcribe -> rank -> keep moments
+    at least "min_gap_minutes" apart so the drafts are not five takes of one scene."""
+    cfg = cfg or {}
+    skip = float(cfg.get("skip_first_minutes", 0)) * 60
+    gap = float(cfg.get("min_gap_minutes", 10)) * 60
+    out = run([PY, os.path.join(HERE, "loudpeaks.py"), src, "--top", str(top * 6), "--json",
                "--min", "20", "--max", "55"])
-    cands = json.loads(out)["clips"]
+    cands = [c for c in json.loads(out)["clips"] if c["start"] >= skip]
+    if skip: log(f"ignoring the first {skip / 60:.0f} min of the stream (chatting / videos before the game)")
+    cands = cands[:top * 3]
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel("small", compute_type="int8")
@@ -128,9 +138,14 @@ def find_moments(src, top, tmp):
         c["cues"] = transcribe_window(model, src, c["start"], c["end"], tmp) if model else []
         text = " ".join(t for _, _, t in c["cues"])
         c["text"] = text
-        c["rank"] = c["score"] + 4 * len(HYPE.findall(text)) + min(len(text.split()), 80) / 20
+        c["rank"] = c["score"] + 4 * len(HYPE.findall(text)) + 3 * len(ACTION.findall(text)) \
+            + min(len(text.split()), 80) / 20
     cands.sort(key=lambda c: -c["rank"])
-    return cands[:top]
+    picked = []
+    for c in cands:
+        if all(abs(c["start"] - p["start"]) >= gap for p in picked): picked.append(c)
+        if len(picked) >= top: break
+    return picked
 
 def write_srt(cues, start, end, path, offset):
     """Write cues inside [start, end] (stream time) with times shifted by -offset."""
@@ -247,7 +262,7 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
             low = next(os.path.join(cache, f) for f in os.listdir(cache)
                        if f.startswith(key + ".") and not f.endswith((".part", ".ytdl")))
     log("finding moments...")
-    moments = find_moments(low, top, tmp)
+    moments = find_moments(low, top, tmp, cfg)
     rows, lines = [], [f"# Drafts: {slug} - {title or url or local}\n",
                        f"Source: {url or local}\n", "Review each clip. Submit the good ones to the campaign; "
                        "post only after approval.\n"]
