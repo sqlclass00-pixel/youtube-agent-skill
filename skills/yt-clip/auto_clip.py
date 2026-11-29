@@ -59,7 +59,7 @@ def save_json(name, data):
     json.dump(data, open(os.path.join(HERE, name), "w", encoding="utf-8"), indent=1)
 
 def run(cmd, **kw):
-    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)  # timeout=... raises TimeoutExpired
     if r.returncode: raise RuntimeError(f"{os.path.basename(cmd[0])} failed: {r.stderr[-800:]}")
     return r.stdout
 
@@ -158,6 +158,31 @@ def upload_private(cfg, slug, stream_title, out_dir, name, i):
         log(f"upload of {name} failed (draft kept): {e}")
         return ""
 
+def download_sections(url, moments, tmp, cfg):
+    """Download only the chosen moments, several at once. A section that fails or takes longer than
+    "section_timeout_min" (default 25) is skipped, so one stuck download never blocks the run."""
+    from concurrent.futures import ThreadPoolExecutor
+    height = int(cfg.get("section_height", 720))
+    limit = int(cfg.get("section_timeout_min", 25)) * 60
+    def one(i, m):
+        s, e = m["start"], m["end"]
+        try:
+            run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
+                           "-f", f"bv*[height<={height}]+ba/b[height<={height}]/b",
+                           "-o", os.path.join(tmp, f"sec{i}.%(ext)s"), url], timeout=limit)
+            f = next(os.path.join(tmp, x) for x in os.listdir(tmp)
+                     if x.startswith(f"sec{i}.") and not x.endswith((".part", ".ytdl")))
+            log(f"section {i}/{len(moments)} downloaded ({hms(s)}-{hms(e)})")
+            return i, f
+        except subprocess.TimeoutExpired:
+            log(f"section {i} took longer than {limit // 60} min - skipped")
+        except Exception as ex:
+            log(f"section {i} failed - skipped: {str(ex)[-300:]}")
+        return i, None
+    log(f"downloading {len(moments)} sections in {height}p, {int(cfg.get('parallel', 3))} at a time...")
+    with ThreadPoolExecutor(max_workers=int(cfg.get("parallel", 3))) as ex:
+        return dict(ex.map(lambda im: one(*im), enumerate(moments, 1)))
+
 def hms(t): return f"{int(t // 3600)}:{int(t % 3600 // 60):02}:{int(t % 60):02}"
 
 # ---------- one stream ----------
@@ -185,17 +210,16 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
     rows, lines = [], [f"# Drafts: {slug} - {title or url or local}\n",
                        f"Source: {url or local}\n", "Review each clip. Submit the good ones to the campaign; "
                        "post only after approval.\n"]
+    sections = {} if local else download_sections(url, moments, tmp, cfg)
     for i, m in enumerate(moments, 1):
         s, e = m["start"], m["end"]
         name = f"{slug}_{i:02d}_{hms(s).replace(':', '-')}"
         if local:
             sect = local; ss, ee = s, e
         else:
-            log(f"downloading section {i}/{len(moments)} {hms(s)}-{hms(e)}")
-            sect_t = os.path.join(tmp, f"sec{i}.%(ext)s")
-            run(ytdlp() + ["--download-sections", f"*{s}-{e}", "--force-keyframes-at-cuts",
-                           "-f", "bv*[height<=1080]+ba/b", "-o", sect_t, url])
-            sect = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith(f"sec{i}."))
+            sect = sections.get(i)
+            if not sect:
+                log(f"skipping moment {i}: its section did not download"); continue
             ss, ee = 0, e - s
         srt = os.path.join(tmp, f"{name}.srt")
         # local file: captions in stream time (cut.py re-times from --start);
