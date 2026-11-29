@@ -12,17 +12,19 @@ clamped to `--min`..`--max` seconds. With `--srt`, each candidate prints what wa
 Loud is a signal, not a verdict. Gameplay highlights are often loud, but so are ads and music.
 Watch every candidate before cutting it. Needs ffmpeg on PATH. No other dependencies.
 """
-import json, os, re, statistics, subprocess, sys, tempfile
+import json, os, re, shutil, statistics, subprocess, sys, tempfile
 
 def arg(a, name, default, cast=float):
     return cast(a[a.index(name) + 1]) if name in a else default
 
 def loudness(path):
-    fd, tmp = tempfile.mkstemp(suffix=".txt"); os.close(fd)
+    # ffmpeg reads ':' inside a filter as a separator, so a Windows path (C:\...) can't go in the
+    # filter. Run ffmpeg inside a temp folder and give it a bare file name instead.
+    work = tempfile.mkdtemp(); tmp = os.path.join(work, "loud.txt")
     try:
-        subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af",
-                        f"ebur128=metadata=1,ametadata=mode=print:key=lavfi.r128.M:file={tmp}",
-                        "-f", "null", "-"], check=True, capture_output=True)
+        subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", os.path.abspath(path), "-vn", "-af",
+                        "ebur128=metadata=1,ametadata=mode=print:key=lavfi.r128.M:file=loud.txt",
+                        "-f", "null", "-"], check=True, capture_output=True, cwd=work)
         pts, out = None, []
         for line in open(tmp, encoding="utf-8", errors="replace"):
             m = re.search(r"pts_time:([\d.]+)", line)
@@ -32,7 +34,7 @@ def loudness(path):
                 out.append((pts, float(m.group(1))))
         return out
     finally:
-        os.remove(tmp)
+        shutil.rmtree(work, ignore_errors=True)
 
 def load_srt(path):
     def ts(s):

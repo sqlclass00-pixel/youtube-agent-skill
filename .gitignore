@@ -25,3 +25,4 @@ drafts/
 *.webm
 watcher.lock
 watcher.log
+cache/

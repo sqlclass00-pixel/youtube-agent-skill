@@ -63,7 +63,7 @@ def run(cmd, **kw):
     if r.returncode: raise RuntimeError(f"{os.path.basename(cmd[0])} failed: {r.stderr[-800:]}")
     return r.stdout
 
-def ytdlp(): return [PY, "-m", "yt_dlp", "--socket-timeout", "30", "--retries", "5", "--no-part"]
+def ytdlp(): return [PY, "-m", "yt_dlp", "--socket-timeout", "30", "--retries", "5"]
 
 # ---------- Kick ----------
 def is_live(slug):
@@ -164,10 +164,17 @@ def clip_stream(slug, cfg, url=None, local=None, title=""):
     if local:
         low = local
     else:
-        log("downloading the audio for listening:", url)
-        low = os.path.join(tmp, "low.%(ext)s")  # audio only: small and fast
-        run(ytdlp() + ["-f", "ba[abr<=80]/ba/worst", "-o", low, url])
-        low = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("low."))
+        log("getting the audio for listening:", url)
+        # audio is kept in cache\ so a retry of the same stream does not download it again
+        cache = os.path.join(HERE, "cache"); os.makedirs(cache, exist_ok=True)
+        key = re.sub(r"[^A-Za-z0-9_-]", "_", (re.search(r"[?&]v=([\w-]+)", url) or re.search(r"([\w-]+)/?$", url)).group(1))
+        have = [f for f in os.listdir(cache) if f.startswith(key + ".") and not f.endswith((".part", ".ytdl"))]
+        if have:
+            low = os.path.join(cache, have[0]); log("using the audio already downloaded:", have[0])
+        else:
+            run(ytdlp() + ["-f", "ba[abr<=80]/ba/worst", "-o", os.path.join(cache, key + ".%(ext)s"), url])
+            low = next(os.path.join(cache, f) for f in os.listdir(cache)
+                       if f.startswith(key + ".") and not f.endswith((".part", ".ytdl")))
     log("finding moments...")
     moments = find_moments(low, top, tmp)
     rows, lines = [], [f"# Drafts: {slug} - {title or url or local}\n",
