@@ -11,7 +11,7 @@ creator permission or campaign approval to wait for.
 ## Files
 - `series.json` - characters (word-for-word every time, so they stay consistent), setting, model, price per second, **monthly spend cap**, hashtags.
 - `episodes/epNNN.json` - one episode: hook text, 3-5 shots (seconds, action, speaker, line), post title and caption.
-- `make_episode.py` - episode -> one multi-shot Kling video with native audio -> captions, hook, "Ep. N" label -> `out/epNNN/final.mp4` + `post.md`.
+- `make_episode.py` - episode -> one multi-shot Kling 4.0 video with native dialogue audio -> captions, hook, "Ep. N" label -> `out/epNNN/final.mp4` + `post.md`.
 - `ledger.csv` - every paid generation (never exceeds the cap). `kling.env` holds `KLING_API_KEY` and is never committed.
 
 ## Run (from the folder with series.json)

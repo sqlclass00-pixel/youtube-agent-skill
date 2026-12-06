@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make one episode of an AI comedy-skit series, end to end.
+"""Make one episode of an AI comedy-skit series, end to end (Kling 4.0 by default; model is set in series.json).
 
   episode JSON  ->  one Kling video (multi-shot, native audio)  ->  captions + hook + series label
                 ->  out/epNNN/final.mp4  +  post.md (title, captions, hashtags for every app)
@@ -184,7 +184,8 @@ def main():
     est = total * series["kling"]["usd_per_second"]
     prompt = build_prompt(series, ep)
     print(f"Episode {ep['number']}: {ep['title']}  ({len(ep['shots'])} shots, {total}s, about ${est:.2f})")
-    if len(prompt) > 2500: die(f"prompt is {len(prompt)} characters; Kling allows 2500 - shorten the character text")
+    lim = series["kling"].get("max_prompt_chars", 2500)
+    if len(prompt) > lim: die(f"prompt is {len(prompt)} characters; this model allows {lim} - shorten the character text")
     outdir = os.path.join("out", ep["id"]); os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "prompt.txt"), "w", encoding="utf-8") as f: f.write(prompt)
     raw = os.path.join(outdir, "raw.mp4")

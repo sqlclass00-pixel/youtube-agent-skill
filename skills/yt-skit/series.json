@@ -9,12 +9,22 @@
   "negative": "Avoid: extra legs, distorted paws, extra people, subtitles, text, logos, music.",
   "kling": {
     "base_url": "https://api-singapore.klingai.com",
-    "path": "/text-to-video/kling-3.0-turbo",
+    "path": "/text-to-video/kling-4.0",
     "resolution": "720p",
-    "usd_per_second": 0.112
+    "usd_per_second": 0.15,
+    "max_prompt_chars": 26000
   },
-  "budget": { "monthly_usd_cap": 40 },
-  "hashtags": ["#BingoTheDog", "#talkingdog", "#naijacomedy", "#funnydogs", "#aicomedy", "#shorts"],
+  "budget": {
+    "monthly_usd_cap": 40
+  },
+  "hashtags": [
+    "#BingoTheDog",
+    "#talkingdog",
+    "#naijacomedy",
+    "#funnydogs",
+    "#aicomedy",
+    "#shorts"
+  ],
   "footer": "New Bingo episode every other day. Follow so you don't miss the next one!",
   "post_time": "7:00 PM"
 }
