@@ -1,49 +1,49 @@
 {
-  "id": "chief002",
+  "id": "bingo002",
   "number": 2,
-  "title": "Chief Wants Salary",
+  "title": "Bingo Wants Salary",
   "hook": "Even the dog knows his worth",
   "shots": [
     {
       "seconds": 4,
-      "action": "Mama Bisi storms into the kitchen looking stressed; Chief lies on a folded rug with his paws crossed",
-      "speaker": "Mama Bisi",
+      "action": "Oga Jacob storms into the living room looking stressed; Bingo lies on the rug with his paws crossed",
+      "speaker": "Oga Jacob",
       "line": "Thief enter this house last night and you no bark!"
     },
     {
       "seconds": 4,
-      "action": "Chief calmly lifts his head and raises one eyebrow",
-      "speaker": "Chief",
-      "line": "Mama, since January, salary never enter."
+      "action": "Bingo calmly lifts his head and raises one eyebrow",
+      "speaker": "Bingo",
+      "line": "Oga, since January, salary never enter."
     },
     {
       "seconds": 4,
-      "action": "Mama Bisi throws her hands up in disbelief",
-      "speaker": "Mama Bisi",
+      "action": "Oga Jacob throws his hands up in disbelief",
+      "speaker": "Oga Jacob",
       "line": "Salary?! I dey feed you every day!"
     },
     {
       "seconds": 4,
-      "action": "Chief puts one paw on his chest like a politician",
-      "speaker": "Chief",
+      "action": "Bingo puts one paw on his chest like a politician",
+      "speaker": "Bingo",
       "line": "Food na welfare. Salary na salary."
     },
     {
       "seconds": 4,
-      "action": "Mama Bisi pulls a small bone out of her bag and holds it up",
-      "speaker": "Mama Bisi",
+      "action": "Oga Jacob pulls a small bone out of his pocket and holds it up",
+      "speaker": "Oga Jacob",
       "line": "Okay. Take this bone, start work now."
     },
     {
       "seconds": 4,
-      "action": "Chief sniffs the bone, rolls over and closes his eyes",
-      "speaker": "Chief",
+      "action": "Bingo sniffs the bone, rolls over and closes his eyes",
+      "speaker": "Bingo",
       "line": "Make you talk to my union."
     }
   ],
   "post": {
-    "youtube_title": "My guard dog went on strike 💼 | Chief Ep. 2",
-    "caption": "Chief no go bark until salary enter 😂 Tag someone who works like Chief."
+    "youtube_title": "My guard dog went on strike 💼 | Bingo Ep. 2",
+    "caption": "Bingo no go bark until salary enter 😂 Tag someone who works like Bingo."
   },
   "hashtags": [
     "#salary"

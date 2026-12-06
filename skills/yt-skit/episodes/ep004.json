@@ -1,0 +1,51 @@
+{
+  "id": "bingo004",
+  "number": 4,
+  "title": "The New Cat",
+  "hook": "Bingo don resign",
+  "shots": [
+    {
+      "seconds": 4,
+      "action": "Oga Jacob walks into the living room smiling, holding a small fluffy white cat; Bingo sits on a dining chair and his face drops",
+      "speaker": "Oga Jacob",
+      "line": "Bingo, meet your new sister!"
+    },
+    {
+      "seconds": 4,
+      "action": "close-up of Bingo staring at the cat in silent shock, then slowly at Oga Jacob",
+      "speaker": "Bingo",
+      "line": "Oga. After seven years."
+    },
+    {
+      "seconds": 4,
+      "action": "the cat jumps onto the chair where Bingo was sitting and curls up",
+      "speaker": "Bingo",
+      "line": "She don even collect my seat?"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo walks toward the front door carrying a small travel bag in his mouth",
+      "speaker": "Oga Jacob",
+      "line": "Bingo, where you dey go?"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo drops the bag at the door and turns back dramatically",
+      "speaker": "Bingo",
+      "line": "My village. Call me when you sell am."
+    },
+    {
+      "seconds": 4,
+      "action": "Oga Jacob laughs and the cat yawns, unbothered",
+      "speaker": "Oga Jacob",
+      "line": "Bingo, na you go cook for am!"
+    }
+  ],
+  "post": {
+    "youtube_title": "I brought home a cat and my dog quit 😭 | Bingo Ep. 4",
+    "caption": "Seven years of loyalty and Oga brings a CAT? 😭 Would you forgive him?"
+  },
+  "hashtags": [
+    "#dogvscat"
+  ]
+}

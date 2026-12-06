@@ -1,49 +1,49 @@
 {
-  "id": "chief001",
+  "id": "bingo001",
   "number": 1,
   "title": "Who Ate the Suya?",
-  "hook": "Chief said he was fasting",
+  "hook": "Bingo said he was fasting",
   "shots": [
     {
       "seconds": 4,
-      "action": "Mama Bisi walks into the kitchen happily, opens the yellow fridge and finds only an empty suya wrapper",
-      "speaker": "Mama Bisi",
+      "action": "Oga Jacob walks to the dining table happily and finds only an empty suya wrapper on his plate",
+      "speaker": "Oga Jacob",
       "line": "Ehn? Who touch my suya?!"
     },
     {
       "seconds": 4,
-      "action": "she turns slowly and glares at Chief, who sits on a kitchen stool looking innocent",
-      "speaker": "Mama Bisi",
-      "line": "Chief! Where my suya dey?"
+      "action": "he turns slowly and glares at Bingo, who sits upright on a dining chair looking innocent",
+      "speaker": "Oga Jacob",
+      "line": "Bingo! Where my suya dey?"
     },
     {
       "seconds": 4,
-      "action": "close-up of Chief slowly turning his head away, red pepper spice clearly visible around his mouth",
-      "speaker": "Chief",
-      "line": "Suya? Me? Mama, I dey fast this week."
+      "action": "close-up of Bingo slowly turning his head away, red pepper spice clearly visible around his mouth",
+      "speaker": "Bingo",
+      "line": "Suya? Me? Oga, I dey fast this week."
     },
     {
       "seconds": 4,
-      "action": "Mama Bisi bends down, hands on hips, squinting at the pepper on Chief's mouth",
-      "speaker": "Mama Bisi",
+      "action": "Oga Jacob leans in, hands on hips, squinting at the pepper on Bingo's mouth",
+      "speaker": "Oga Jacob",
       "line": "Then wetin be this pepper for your mouth?"
     },
     {
       "seconds": 4,
-      "action": "Chief licks his lips slowly and looks at the ceiling",
-      "speaker": "Chief",
+      "action": "Bingo licks his lips slowly and looks at the ceiling",
+      "speaker": "Bingo",
       "line": "Na lipstick. I dey go party tonight."
     },
     {
       "seconds": 4,
-      "action": "Chief sneezes loudly from the pepper, then looks straight at the camera, unbothered, while Mama Bisi shakes her head",
-      "speaker": "Chief",
+      "action": "Bingo sneezes loudly from the pepper, then looks straight at the camera, unbothered, while Oga Jacob shakes his head",
+      "speaker": "Bingo",
       "line": "Bless me."
     }
   ],
   "post": {
-    "youtube_title": "My dog ate my suya and lied about it 😂 | Chief Ep. 1",
-    "caption": "Chief said he was fasting… then the pepper exposed him 😂 Who else has a dog like this?"
+    "youtube_title": "My dog ate my suya and lied about it 😂 | Bingo Ep. 1",
+    "caption": "Bingo said he was fasting… then the pepper exposed him 😂 Who else has a dog like this?"
   },
   "hashtags": [
     "#suya"

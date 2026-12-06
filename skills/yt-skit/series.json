@@ -1,10 +1,10 @@
 {
-  "name": "Chief the Dog",
-  "style": "Realistic cinematic vertical video, bright warm colors, natural light, comedic timing, the same two characters with the same look in every shot.",
-  "setting": "a bright, colorful Lagos kitchen with a yellow fridge, orange patterned curtains, a small blue plastic table and a gas cooker",
+  "name": "Bingo the Dog",
+  "style": "Realistic cinematic vertical 9:16 video, warm daylight, comedic timing, the same two characters with the same look in every shot.",
+  "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and warm daylight",
   "characters": {
-    "Chief": "a chubby fawn-colored French Bulldog with big bat ears, wearing a small red cap; speaks in a deep, slow, proud male voice with a Nigerian accent and Pidgin English, like an important chief",
-    "Mama Bisi": "a lively Nigerian woman in her 40s wearing a bright orange-and-green Ankara dress and a matching headwrap; speaks loudly and fast with a Nigerian accent, dramatic but loving"
+    "Bingo": "a large black-and-tan Rottweiler with a thick neck and very expressive eyebrows; talks in a deep, slow, confident male voice with light Nigerian Pidgin; always thinks he is smarter than his owner",
+    "Oga Jacob": "a Nigerian man in his 30s with a short beard, wearing a plain blue T-shirt; talks fast with a Nigerian accent and gets frustrated easily, but he loves Bingo"
   },
   "negative": "Avoid: extra legs, distorted paws, extra people, subtitles, text, logos, music.",
   "kling": {
@@ -18,13 +18,14 @@
     "monthly_usd_cap": 40
   },
   "hashtags": [
-    "#ChiefTheDog",
+    "#BingoTheDog",
     "#talkingdog",
     "#naijacomedy",
     "#funnydogs",
     "#aicomedy",
     "#shorts"
   ],
-  "footer": "New Chief episode every other day. Follow so you don't miss the next one!",
-  "post_time": "7:00 PM"
+  "footer": "New Bingo episode every few days. Follow so you don't miss the next one!",
+  "post_time": "7:00 PM",
+  "village_setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire"
 }
