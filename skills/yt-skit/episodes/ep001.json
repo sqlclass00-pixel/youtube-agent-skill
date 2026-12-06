@@ -1,37 +1,37 @@
 {
-  "id": "ep001",
+  "id": "chief001",
   "number": 1,
   "title": "Who Ate the Suya?",
-  "hook": "Bingo said he was fasting",
+  "hook": "Chief said he was fasting",
   "shots": [
     {
       "seconds": 3,
-      "action": "Oga Tunde walks into the dining room holding an empty suya wrapper and stares at Bingo, who sits upright at the table looking innocent",
-      "speaker": "Oga Tunde",
-      "line": "Bingo. Where my suya dey?"
+      "action": "Mama Bisi walks into the kitchen holding an empty suya wrapper and glares at Chief, who sits on a kitchen stool looking innocent",
+      "speaker": "Mama Bisi",
+      "line": "Chief! Where my suya dey?"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo slowly turning his head away, red pepper spice clearly visible around his mouth",
-      "speaker": "Bingo",
-      "line": "Suya? Me? Oga, I dey fast this week."
+      "action": "close-up of Chief slowly turning his head away, red pepper spice clearly visible around his mouth",
+      "speaker": "Chief",
+      "line": "Suya? Me? Mama, I dey fast this week."
     },
     {
       "seconds": 3,
-      "action": "Oga Tunde leans in, squinting at the pepper on Bingo's mouth",
-      "speaker": "Oga Tunde",
+      "action": "Mama Bisi bends down, hands on hips, squinting at the pepper on Chief's mouth",
+      "speaker": "Mama Bisi",
       "line": "Then wetin be this pepper for your mouth?"
     },
     {
       "seconds": 3,
-      "action": "Bingo sneezes from the pepper, then looks straight at the camera, unbothered",
-      "speaker": "Bingo",
+      "action": "Chief sneezes from the pepper, then looks straight at the camera, unbothered",
+      "speaker": "Chief",
       "line": "Na lipstick."
     }
   ],
   "post": {
-    "youtube_title": "My dog ate my suya and lied about it 😂 | Bingo Ep. 1",
-    "caption": "Bingo said he was fasting… then the pepper exposed him 😂 Who else has a dog like this?"
+    "youtube_title": "My dog ate my suya and lied about it 😂 | Chief Ep. 1",
+    "caption": "Chief said he was fasting… then the pepper exposed him 😂 Who else has a dog like this?"
   },
   "hashtags": [
     "#suya"

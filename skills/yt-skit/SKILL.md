@@ -1,6 +1,6 @@
 ---
 name: yt-skit
-description: Original AI comedy-skit series (e.g. "Bingo the Dog") - write episodes, generate them with the Kling API, caption, and prepare posts for every app.
+description: Original AI comedy-skit series (e.g. "Chief the Dog") - write episodes, generate them with the Kling API, caption, and prepare posts for every app.
 ---
 
 # yt-skit

@@ -1,37 +1,37 @@
 {
-  "id": "ep003",
+  "id": "chief003",
   "number": 3,
   "title": "The New Cat",
-  "hook": "Bingo don resign",
+  "hook": "Chief don resign",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Tunde walks in smiling, holding a small fluffy white cat; Bingo sits at the table and his face drops",
-      "speaker": "Oga Tunde",
-      "line": "Bingo, meet your new sister!"
+      "action": "Mama Bisi walks in smiling, holding a small fluffy white cat; Chief sits on the kitchen stool and his face drops",
+      "speaker": "Mama Bisi",
+      "line": "Chief, meet your new sister!"
     },
     {
       "seconds": 3,
-      "action": "close-up of Bingo staring at the cat in silent shock, then slowly at Oga Tunde",
-      "speaker": "Bingo",
-      "line": "Oga. After seven years."
+      "action": "close-up of Chief staring at the cat in silent shock, then slowly at Mama Bisi",
+      "speaker": "Chief",
+      "line": "Mama. After seven years."
     },
     {
       "seconds": 4,
-      "action": "Bingo walks toward the front door carrying a small travel bag in his mouth",
-      "speaker": "Oga Tunde",
-      "line": "Bingo, where you dey go?"
+      "action": "Chief waddles toward the kitchen door carrying a small travel bag in his mouth",
+      "speaker": "Mama Bisi",
+      "line": "Chief, where you dey go?"
     },
     {
       "seconds": 3,
-      "action": "Bingo drops the bag, turns back and speaks",
-      "speaker": "Bingo",
+      "action": "Chief drops the bag, turns back and speaks",
+      "speaker": "Chief",
       "line": "My village. Call me when you sell am."
     }
   ],
   "post": {
-    "youtube_title": "I brought home a cat and my dog quit 😭 | Bingo Ep. 3",
-    "caption": "Seven years of loyalty and Oga brings a CAT? 😭 Would you forgive him?"
+    "youtube_title": "I brought home a cat and my dog quit 😭 | Chief Ep. 3",
+    "caption": "Seven years of loyalty and Mama brings a CAT? 😭 Would you forgive her?"
   },
   "hashtags": [
     "#dogvscat"
