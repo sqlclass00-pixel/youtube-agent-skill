@@ -1,0 +1,20 @@
+{
+  "name": "Bingo the Dog",
+  "style": "Realistic cinematic vertical video, warm daylight, shallow depth of field, comedic timing, consistent characters in every shot.",
+  "setting": "a bright modern Lagos living room with a wooden dining table, a green potted plant and a cream sofa",
+  "characters": {
+    "Bingo": "a large black-and-tan Rottweiler with a thick neck and very expressive eyebrows; speaks in a deep, slow, confident male voice with a light Nigerian accent and Pidgin English",
+    "Oga Tunde": "a Nigerian man in his 30s with a short beard and a plain black T-shirt; speaks fast with a Nigerian accent and gets frustrated easily"
+  },
+  "negative": "Avoid: extra legs, distorted paws, extra people, subtitles, text, logos, music.",
+  "kling": {
+    "base_url": "https://api-singapore.klingai.com",
+    "path": "/text-to-video/kling-3.0-turbo",
+    "resolution": "720p",
+    "usd_per_second": 0.112
+  },
+  "budget": { "monthly_usd_cap": 40 },
+  "hashtags": ["#BingoTheDog", "#talkingdog", "#naijacomedy", "#funnydogs", "#aicomedy", "#shorts"],
+  "footer": "New Bingo episode every other day. Follow so you don't miss the next one!",
+  "post_time": "7:00 PM"
+}

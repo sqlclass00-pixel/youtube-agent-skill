@@ -17,3 +17,8 @@ token*.json
 *.wav
 *.png
 !docs/**/*.png
+
+# yt-skit
+kling.env
+skills/yt-skit/out/
+skills/yt-skit/ledger.csv

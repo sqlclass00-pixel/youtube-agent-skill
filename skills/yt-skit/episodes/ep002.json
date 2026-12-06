@@ -1,0 +1,39 @@
+{
+  "id": "ep002",
+  "number": 2,
+  "title": "Bingo Wants Salary",
+  "hook": "Even the dog knows his worth",
+  "shots": [
+    {
+      "seconds": 4,
+      "action": "Oga Tunde storms into the living room looking stressed; Bingo lies on the sofa with his paws crossed",
+      "speaker": "Oga Tunde",
+      "line": "Thief enter this house last night and you no bark!"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo calmly lifts his head and raises one eyebrow",
+      "speaker": "Bingo",
+      "line": "Oga, since January, salary never enter."
+    },
+    {
+      "seconds": 3,
+      "action": "Oga Tunde throws his hands up in disbelief",
+      "speaker": "Oga Tunde",
+      "line": "Salary?! I dey feed you every day!"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo puts his head back down and closes his eyes",
+      "speaker": "Bingo",
+      "line": "Food na welfare. Make you talk to my union."
+    }
+  ],
+  "post": {
+    "youtube_title": "My guard dog went on strike 💼 | Bingo Ep. 2",
+    "caption": "Bingo no go bark until salary enter 😂 Tag someone who works like Bingo."
+  },
+  "hashtags": [
+    "#salary"
+  ]
+}
