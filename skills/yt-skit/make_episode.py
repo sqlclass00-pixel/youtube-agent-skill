@@ -26,7 +26,8 @@ def load_json(p):
     with open(p, encoding="utf-8") as f: return json.load(f)
 
 def load_key():
-    for p in ("kling.env", os.path.join("..", "kling.env"), os.path.join("..", "kick.env")):
+    for p in ("kling.env", "kling.env.txt", os.path.join("..", "kling.env"), os.path.join("..", "kling.env.txt"),
+              os.path.join("..", "kick.env")):
         if os.path.exists(p):
             for line in open(p, encoding="utf-8-sig"):
                 k, _, v = line.strip().partition("=")

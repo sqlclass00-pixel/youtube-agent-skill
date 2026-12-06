@@ -19,6 +19,6 @@ token*.json
 !docs/**/*.png
 
 # yt-skit
-kling.env
+kling.env*
 skills/yt-skit/out/
 skills/yt-skit/ledger.csv
