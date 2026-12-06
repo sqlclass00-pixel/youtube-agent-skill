@@ -11,10 +11,16 @@
       "line": "Chief, meet your new sister!"
     },
     {
-      "seconds": 3,
+      "seconds": 4,
       "action": "close-up of Chief staring at the cat in silent shock, then slowly at Mama Bisi",
       "speaker": "Chief",
       "line": "Mama. After seven years."
+    },
+    {
+      "seconds": 4,
+      "action": "the cat jumps onto the stool where Chief was sitting and curls up",
+      "speaker": "Chief",
+      "line": "She don even collect my seat?"
     },
     {
       "seconds": 4,
@@ -23,10 +29,16 @@
       "line": "Chief, where you dey go?"
     },
     {
-      "seconds": 3,
-      "action": "Chief drops the bag, turns back and speaks",
+      "seconds": 4,
+      "action": "Chief drops the bag at the door and turns back dramatically",
       "speaker": "Chief",
       "line": "My village. Call me when you sell am."
+    },
+    {
+      "seconds": 4,
+      "action": "Mama Bisi laughs and the cat yawns, unbothered",
+      "speaker": "Mama Bisi",
+      "line": "Chief, na you go cook for am!"
     }
   ],
   "post": {

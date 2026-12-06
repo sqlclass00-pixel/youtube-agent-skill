@@ -17,16 +17,28 @@
       "line": "Mama, since January, salary never enter."
     },
     {
-      "seconds": 3,
+      "seconds": 4,
       "action": "Mama Bisi throws her hands up in disbelief",
       "speaker": "Mama Bisi",
       "line": "Salary?! I dey feed you every day!"
     },
     {
       "seconds": 4,
-      "action": "Chief puts his head back down and closes his eyes",
+      "action": "Chief puts one paw on his chest like a politician",
       "speaker": "Chief",
-      "line": "Food na welfare. Make you talk to my union."
+      "line": "Food na welfare. Salary na salary."
+    },
+    {
+      "seconds": 4,
+      "action": "Mama Bisi pulls a small bone out of her bag and holds it up",
+      "speaker": "Mama Bisi",
+      "line": "Okay. Take this bone, start work now."
+    },
+    {
+      "seconds": 4,
+      "action": "Chief sniffs the bone, rolls over and closes his eyes",
+      "speaker": "Chief",
+      "line": "Make you talk to my union."
     }
   ],
   "post": {
