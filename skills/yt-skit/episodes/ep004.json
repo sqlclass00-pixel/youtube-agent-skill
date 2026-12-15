@@ -1,51 +1,41 @@
 {
   "id": "bingo004",
   "number": 4,
-  "title": "The New Cat",
-  "hook": "Bingo don resign",
+  "title": "Bingo's Christmas List",
+  "hook": "Bingo wants a Christmas gift",
+  "setting": "a bright Lagos living room decorated for Christmas, with a small Christmas tree, tinsel and fairy lights",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Jacob walks into the living room smiling, holding a small fluffy white cat; Bingo sits on a dining chair and his face drops",
-      "speaker": "Oga Jacob",
-      "line": "Bingo, meet your new sister!"
-    },
-    {
-      "seconds": 4,
-      "action": "close-up of Bingo staring at the cat in silent shock, then slowly at Oga Jacob",
+      "action": "Bingo sits by the Christmas tree holding a long paper list in his mouth; Oga Jacob in a Santa hat takes it",
       "speaker": "Bingo",
-      "line": "Oga. After seven years."
+      "line": "Oga, see my Christmas list."
     },
     {
       "seconds": 4,
-      "action": "the cat jumps onto the chair where Bingo was sitting and curls up",
-      "speaker": "Bingo",
-      "line": "She don even collect my seat?"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo walks toward the front door carrying a small travel bag in his mouth",
+      "action": "Oga Jacob reads the long list and his eyes widen",
       "speaker": "Oga Jacob",
-      "line": "Bingo, where you dey go?"
+      "line": "PS5, new sofa and jollof every day?!"
     },
     {
       "seconds": 4,
-      "action": "Bingo drops the bag at the door and turns back dramatically",
+      "action": "Bingo nods slowly like a boss",
       "speaker": "Bingo",
-      "line": "My village. Call me when you sell am."
+      "line": "I guard this house free for twelve months."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob laughs and the cat yawns, unbothered",
+      "action": "Oga Jacob drops a small dog biscuit wrapped in a red bow in front of Bingo; Bingo stares at it, unimpressed",
       "speaker": "Oga Jacob",
-      "line": "Bingo, na you go cook for am!"
+      "line": "Merry Christmas!"
     }
   ],
   "post": {
-    "youtube_title": "I brought home a cat and my dog quit 😭 | Bingo Ep. 4",
-    "caption": "Seven years of loyalty and Oga brings a CAT? 😭 Would you forgive him?"
+    "youtube_title": "My dog sent me his Christmas list 🎁 | Bingo Ep. 4",
+    "caption": "Bingo wan PS5 for Christmas 😭🎁 What would your dog ask for?"
   },
   "hashtags": [
-    "#dogvscat"
+    "#christmas",
+    "#christmasgift"
   ]
 }

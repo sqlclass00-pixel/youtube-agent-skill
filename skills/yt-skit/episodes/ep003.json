@@ -1,53 +1,41 @@
 {
   "id": "bingo003",
   "number": 3,
-  "title": "Pepper Soup in the Village",
-  "hook": "Bingo no dey chop dog meat",
-  "setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire",
+  "title": "Who Chop the Christmas Chicken?",
+  "hook": "Christmas chicken don vanish",
+  "setting": "a bright Lagos living room decorated for Christmas, with a small Christmas tree, tinsel and fairy lights",
   "shots": [
     {
       "seconds": 4,
-      "action": "in the village compound, Oga Jacob proudly carries a steaming bowl of pepper soup toward Bingo, who sits on a plastic chair",
+      "action": "Oga Jacob walks in happily wearing a red Santa hat, carrying an empty rope that was tied to a chicken",
       "speaker": "Oga Jacob",
-      "line": "Bingo! Village special. Eat am, e sweet!"
+      "line": "Bingo! Where my Christmas chicken dey?"
     },
     {
       "seconds": 4,
-      "action": "Bingo sniffs the bowl, his eyebrows rise slowly",
+      "action": "close-up of Bingo by the Christmas tree with a few white feathers stuck around his mouth",
       "speaker": "Bingo",
-      "line": "Oga... which meat be this?"
+      "line": "Oga, Father Christmas come carry am."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob avoids eye contact and whistles",
+      "action": "Oga Jacob points at the feathers on Bingo's mouth, shocked",
       "speaker": "Oga Jacob",
-      "line": "Ehm... na bush meat."
+      "line": "Father Christmas dey use your mouth carry am?"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo pushing the bowl away with one paw, deeply offended",
+      "action": "Bingo spits out a feather and looks at the camera",
       "speaker": "Bingo",
-      "line": "Bush meat wey get collar?!"
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob freezes, then quickly pulls the bowl back",
-      "speaker": "Oga Jacob",
-      "line": "Okay, okay! Na rice I go bring!"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo stands on the chair and looks at the camera dramatically",
-      "speaker": "Bingo",
-      "line": "For this village, I no dey chop anything again."
+      "line": "Merry Christmas, Oga."
     }
   ],
   "post": {
-    "youtube_title": "Oga tried to give my dog village pepper soup 😳 | Bingo Ep. 3",
-    "caption": "Bingo no dey chop dog meat o 😂 Village trip don spoil. Who else don see this kind thing?"
+    "youtube_title": "My dog ate the Christmas chicken 🎄🐔 | Bingo Ep. 3",
+    "caption": "Father Christmas carry the chicken… with Bingo mouth 😂🎄 Tag who go chop your Christmas chicken!"
   },
   "hashtags": [
-    "#villagelife",
-    "#peppersoup"
+    "#christmas",
+    "#christmaschicken"
   ]
 }
