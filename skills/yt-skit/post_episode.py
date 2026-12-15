@@ -89,7 +89,7 @@ def build(series, ep, accounts):
     body = {"content": long, "platforms": plats}
     if "tiktok" in [x["platform"] for x in plats]:
         body["tiktokSettings"] = {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True,
-                                  "allow_stitch": True, "content_preview_confirmed": True, "express_consent_given": True,
+                                  "allow_stitch": True, "video_made_with_ai": True, "content_preview_confirmed": True, "express_consent_given": True,
                                   **z.get("tiktok_settings", {})}
     return body
 
