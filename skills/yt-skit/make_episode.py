@@ -93,9 +93,9 @@ def kling_generate(series, ep, prompt, key, dest):
         st = t.get("status")
         if st == "succeeded":
             url = next(o["url"] for o in t["outputs"] if o.get("type") == "video")
-            usd = sum(float(b.get("amount", 0)) for b in t.get("billing", []) if b.get("currency", "USD") == "USD")
             urllib.request.urlretrieve(url, dest)
-            return task, usd or total * k["usd_per_second"]
+            # Kling's billing amounts are resource units, not dollars, so log the dollar estimate
+            return task, total * k["usd_per_second"]
         if st == "failed": die(f"Kling task failed: {t.get('message')}")
         print("  ...", st)
     die("gave up after 30 minutes; the task may still finish - check the Kling console")
