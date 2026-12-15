@@ -15,7 +15,7 @@
     "max_prompt_chars": 26000
   },
   "budget": {
-    "monthly_usd_cap": 40
+    "monthly_usd_cap": 38
   },
   "hashtags": [
     "#WahalaComedyTV",
@@ -28,5 +28,15 @@
   "footer": "Follow Wahala Comedy TV for new funny skits every week 😂",
   "post_time": "7:00 PM",
   "village_setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire",
-  "channel": "Wahala Comedy TV"
+  "channel": "Wahala Comedy TV",
+  "zernio": {
+    "platforms": [
+      "tiktok",
+      "instagram",
+      "facebook",
+      "snapchat"
+    ],
+    "platform_data": {},
+    "tiktok_settings": {}
+  }
 }

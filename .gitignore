@@ -22,3 +22,6 @@ token*.json
 kling.env*
 skills/yt-skit/out/
 skills/yt-skit/ledger.csv
+zernio.env*
+skills/yt-skit/zernio_accounts.json
+skills/yt-skit/posted.csv

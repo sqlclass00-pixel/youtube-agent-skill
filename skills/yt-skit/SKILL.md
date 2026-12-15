@@ -27,3 +27,9 @@ py -3.12 make_episode.py --spent             # month's spend vs cap
 - Hook text = the situation in under 6 words. Title: situation + emoji + "| Bingo Ep. N".
 - Every episode must be a genuinely new joke (repetitive mass-produced AI content gets demonetized).
 - Every post is labeled as AI / altered content on each app.
+
+## Posting (Zernio)
+- `post_episode.py --accounts` saves the ids of the apps connected in Zernio.
+- `post_episode.py out\bingo001` shows what would post; add `--yes` to upload and schedule (default: next `post_time`, US Eastern; `--at "YYYY-MM-DD HH:MM"` or `--now`).
+- Key in `zernio.env` (`ZERNIO_API_KEY=`), never committed. Every post is logged in `posted.csv`.
+- Only post a batch after the user says yes to it.
