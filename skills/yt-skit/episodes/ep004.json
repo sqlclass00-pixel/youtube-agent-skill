@@ -1,41 +1,42 @@
 {
   "id": "bingo004",
   "number": 4,
-  "title": "Bingo's Christmas List",
-  "hook": "Bingo wants a Christmas gift",
-  "setting": "a bright Lagos living room decorated for Christmas, with a small Christmas tree, tinsel and fairy lights",
+  "title": "Decorating the Christmas Tree",
+  "hook": "Bingo helped decorate",
+  "setting": "a bright Lagos living room getting ready for Christmas, with a half-decorated Christmas tree, open boxes of decorations, tinsel and fairy lights",
   "shots": [
     {
       "seconds": 4,
-      "action": "Bingo sits by the Christmas tree holding a long paper list in his mouth; Oga Jacob in a Santa hat takes it",
-      "speaker": "Bingo",
-      "line": "Oga, see my Christmas list."
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob reads the long list and his eyes widen",
+      "action": "Oga Jacob kneels by a bare Christmas tree, opening a box of decorations",
       "speaker": "Oga Jacob",
-      "line": "PS5, new sofa and jollof every day?!"
+      "line": "Bingo, Christmas don near. Come help me decorate."
     },
     {
       "seconds": 4,
-      "action": "Bingo nods slowly like a boss",
+      "action": "Bingo walks in proudly, wrapped in glowing fairy lights and gold tinsel",
       "speaker": "Bingo",
-      "line": "I guard this house free for twelve months."
+      "line": "Oga, I don ready."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob drops a small dog biscuit wrapped in a red bow in front of Bingo; Bingo stares at it, unimpressed",
+      "action": "Oga Jacob stands up, shocked, pointing at the bare tree",
       "speaker": "Oga Jacob",
-      "line": "Merry Christmas!"
+      "line": "Na the tree I say make you decorate, no be you!"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo sits next to the bare tree, glowing, and looks at the camera",
+      "speaker": "Bingo",
+      "line": "Which one fine pass? Me or the tree?"
     }
   ],
   "post": {
-    "youtube_title": "My dog sent me his Christmas list 🎁 | Bingo Ep. 4",
-    "caption": "Bingo wan PS5 for Christmas 😭🎁 What would your dog ask for?"
+    "youtube_title": "I asked my dog to help decorate the Christmas tree 🎄✨ | Bingo Ep. 4",
+    "caption": "Bingo said he don decorate… himself 😂✨ Who's decorating this weekend?"
   },
   "hashtags": [
     "#christmas",
-    "#christmasgift"
+    "#christmastree",
+    "#christmasprep"
   ]
 }

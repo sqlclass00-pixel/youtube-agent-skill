@@ -1,51 +1,53 @@
 {
   "id": "bingo006",
   "number": 6,
-  "title": "The New Cat",
-  "hook": "Bingo don resign",
+  "title": "Pepper Soup in the Village",
+  "hook": "Bingo no dey chop dog meat",
+  "setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Jacob walks into the living room smiling, holding a small fluffy white cat; Bingo sits on a dining chair and his face drops",
+      "action": "in the village compound, Oga Jacob proudly carries a steaming bowl of pepper soup toward Bingo, who sits on a plastic chair",
       "speaker": "Oga Jacob",
-      "line": "Bingo, meet your new sister!"
+      "line": "Bingo! Village special. Eat am, e sweet!"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo staring at the cat in silent shock, then slowly at Oga Jacob",
+      "action": "Bingo sniffs the bowl, his eyebrows rise slowly",
       "speaker": "Bingo",
-      "line": "Oga. After seven years."
+      "line": "Oga... which meat be this?"
     },
     {
       "seconds": 4,
-      "action": "the cat jumps onto the chair where Bingo was sitting and curls up",
-      "speaker": "Bingo",
-      "line": "She don even collect my seat?"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo walks toward the front door carrying a small travel bag in his mouth",
+      "action": "Oga Jacob avoids eye contact and whistles",
       "speaker": "Oga Jacob",
-      "line": "Bingo, where you dey go?"
+      "line": "Ehm... na bush meat."
     },
     {
       "seconds": 4,
-      "action": "Bingo drops the bag at the door and turns back dramatically",
+      "action": "close-up of Bingo pushing the bowl away with one paw, deeply offended",
       "speaker": "Bingo",
-      "line": "My village. Call me when you sell am."
+      "line": "Bush meat wey get collar?!"
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob laughs and the cat yawns, unbothered",
+      "action": "Oga Jacob freezes, then quickly pulls the bowl back",
       "speaker": "Oga Jacob",
-      "line": "Bingo, na you go cook for am!"
+      "line": "Okay, okay! Na rice I go bring!"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo stands on the chair and looks at the camera dramatically",
+      "speaker": "Bingo",
+      "line": "For this village, I no dey chop anything again."
     }
   ],
   "post": {
-    "youtube_title": "I brought home a cat and my dog quit 😭 | Bingo Ep. 6",
-    "caption": "Seven years of loyalty and Oga brings a CAT? 😭 Would you forgive him?"
+    "youtube_title": "Oga tried to give my dog village pepper soup 😳 | Bingo Ep. 6",
+    "caption": "Bingo no dey chop dog meat o 😂 Village trip don spoil. Who else don see this kind thing?"
   },
   "hashtags": [
-    "#dogvscat"
+    "#villagelife",
+    "#peppersoup"
   ]
 }

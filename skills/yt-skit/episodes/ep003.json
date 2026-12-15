@@ -1,41 +1,42 @@
 {
   "id": "bingo003",
   "number": 3,
-  "title": "Who Chop the Christmas Chicken?",
-  "hook": "Christmas chicken don vanish",
-  "setting": "a bright Lagos living room decorated for Christmas, with a small Christmas tree, tinsel and fairy lights",
+  "title": "The Christmas Chicken",
+  "hook": "Christmas chicken no fit wait",
+  "setting": "a bright Lagos living room getting ready for Christmas, with a half-decorated Christmas tree, open boxes of decorations, tinsel and fairy lights",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Jacob walks in happily wearing a red Santa hat, carrying an empty rope that was tied to a chicken",
+      "action": "Oga Jacob ties a live white chicken to a chair leg in the corner and wags his finger at Bingo",
       "speaker": "Oga Jacob",
-      "line": "Bingo! Where my Christmas chicken dey?"
+      "line": "Bingo, this chicken na for Christmas. Guard am well!"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo by the Christmas tree with a few white feathers stuck around his mouth",
-      "speaker": "Bingo",
-      "line": "Oga, Father Christmas come carry am."
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob points at the feathers on Bingo's mouth, shocked",
+      "action": "next morning: Oga Jacob finds only the empty rope and a few feathers; Bingo sits nearby looking innocent",
       "speaker": "Oga Jacob",
-      "line": "Father Christmas dey use your mouth carry am?"
+      "line": "Bingo! Where the chicken?"
     },
     {
       "seconds": 4,
-      "action": "Bingo spits out a feather and looks at the camera",
+      "action": "close-up of Bingo with one white feather stuck on his nose",
       "speaker": "Bingo",
-      "line": "Merry Christmas, Oga."
+      "line": "Oga, e no fit wait for Christmas. E travel go village."
+    },
+    {
+      "seconds": 4,
+      "action": "Oga Jacob stares in disbelief; Bingo licks his lips slowly",
+      "speaker": "Bingo",
+      "line": "Buy another one. Na me go guard am."
     }
   ],
   "post": {
-    "youtube_title": "My dog ate the Christmas chicken 🎄🐔 | Bingo Ep. 3",
-    "caption": "Father Christmas carry the chicken… with Bingo mouth 😂🎄 Tag who go chop your Christmas chicken!"
+    "youtube_title": "I bought the Christmas chicken early… big mistake 🐔🎄 | Bingo Ep. 3",
+    "caption": "Christmas never reach and the chicken don disappear 😭🐔 Who else buys the Christmas chicken early?"
   },
   "hashtags": [
     "#christmas",
-    "#christmaschicken"
+    "#christmaschicken",
+    "#christmasprep"
   ]
 }

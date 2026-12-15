@@ -1,53 +1,42 @@
 {
   "id": "bingo005",
   "number": 5,
-  "title": "Pepper Soup in the Village",
-  "hook": "Bingo no dey chop dog meat",
-  "setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire",
+  "title": "Bingo's Christmas List",
+  "hook": "Bingo don write Christmas list",
+  "setting": "a bright Lagos living room getting ready for Christmas, with a half-decorated Christmas tree, open boxes of decorations, tinsel and fairy lights",
   "shots": [
     {
       "seconds": 4,
-      "action": "in the village compound, Oga Jacob proudly carries a steaming bowl of pepper soup toward Bingo, who sits on a plastic chair",
-      "speaker": "Oga Jacob",
-      "line": "Bingo! Village special. Eat am, e sweet!"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo sniffs the bowl, his eyebrows rise slowly",
+      "action": "Bingo sits by the Christmas tree holding a long paper list in his mouth; Oga Jacob takes it",
       "speaker": "Bingo",
-      "line": "Oga... which meat be this?"
+      "line": "Oga, Christmas don near. See my list."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob avoids eye contact and whistles",
+      "action": "Oga Jacob unrolls the very long list and his eyes widen",
       "speaker": "Oga Jacob",
-      "line": "Ehm... na bush meat."
+      "line": "PS5, new sofa and jollof every day?!"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo pushing the bowl away with one paw, deeply offended",
+      "action": "Bingo nods slowly like a boss",
       "speaker": "Bingo",
-      "line": "Bush meat wey get collar?!"
+      "line": "I guard this house free for twelve months."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob freezes, then quickly pulls the bowl back",
+      "action": "Oga Jacob places a tiny box with a red bow under the tree; Bingo stares at it, unimpressed",
       "speaker": "Oga Jacob",
-      "line": "Okay, okay! Na rice I go bring!"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo stands on the chair and looks at the camera dramatically",
-      "speaker": "Bingo",
-      "line": "For this village, I no dey chop anything again."
+      "line": "Na your gift be this. Wait till Christmas!"
     }
   ],
   "post": {
-    "youtube_title": "Oga tried to give my dog village pepper soup 😳 | Bingo Ep. 5",
-    "caption": "Bingo no dey chop dog meat o 😂 Village trip don spoil. Who else don see this kind thing?"
+    "youtube_title": "My dog sent me his Christmas list 🎁 | Bingo Ep. 5",
+    "caption": "Bingo wan PS5 for Christmas 😭🎁 What would your dog put on the list?"
   },
   "hashtags": [
-    "#villagelife",
-    "#peppersoup"
+    "#christmas",
+    "#christmaslist",
+    "#christmasprep"
   ]
 }
