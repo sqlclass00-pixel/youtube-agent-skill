@@ -33,3 +33,9 @@ py -3.12 make_episode.py --spent             # month's spend vs cap
 - `post_episode.py out\bingo001` shows what would post; add `--yes` to upload and schedule (default: next `post_time`, US Eastern; `--at "YYYY-MM-DD HH:MM"` or `--now`).
 - Key in `zernio.env` (`ZERNIO_API_KEY=`), never committed. Every post is logged in `posted.csv`.
 - Only post a batch after the user says yes to it.
+
+## Cold open (free)
+- `series.json` -> `cold_open` puts the first ~2 s of the punchline shot at the very start, then plays the whole skit. Episode can set `"cold_open": false` or `"cold_open_shot": n`.
+- Every generated video keeps the exact script it was made from in `out/<id>/episode.json`; re-edits and posts use that.
+- `make_episode.py --reedit` re-edits every made episode with the current settings, no Kling spend.
+- `post_episode.py out\<id> --replace --yes` cancels the episode's earlier scheduled post and schedules the new edit at the same time.

@@ -10,6 +10,7 @@ Usage (run from the folder that holds series.json, e.g. C:\\Clipping\\skits):
   add --dry-run  to test everything with a free placeholder video (no API call, no cost)
   add --yes      to really spend credits (without it, it only prints what it would do and the cost)
   py -3.12 make_episode.py --spent             show this month's spend against the cap
+  py -3.12 make_episode.py --reedit            re-edit every made episode with the current editing settings ($0)
 
 Needs: ffmpeg on PATH. The API key goes in kling.env (KLING_API_KEY=...) next to series.json
 or one folder up (C:\\Clipping\\kling.env). Never commit kling.env.
@@ -116,12 +117,26 @@ def esc_text(t):
     t = re.sub(r"[^\x20-\x7E\u00C0-\u024F\u2019]", "", t).strip()   # fonts here have no emoji
     return t.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019").replace("%", "\\%")
 
-def write_srt(ep, path):
+def cold_open(series, ep):
+    """(start, seconds, shot) of the punchline teaser that opens the video, or None."""
+    co = series.get("cold_open", {})
+    if not co.get("enabled") or ep.get("cold_open") is False: return None
+    spoken = [i for i, s in enumerate(ep["shots"]) if s.get("line")]
+    if not spoken: return None
+    i = ep.get("cold_open_shot", spoken[-1])
+    start = sum(s["seconds"] for s in ep["shots"][:i]) + co.get("offset", 0.2)
+    secs = min(co.get("seconds", 2.0), ep["shots"][i]["seconds"] - co.get("offset", 0.2))
+    return start, secs, ep["shots"][i]
+
+def write_srt(ep, path, shift=0.0, teaser=None):
     def ts(x):
         ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
         return f"{h:02}:{m:02}:{s:02},{ms:03}"
-    t, n = 0.0, 0
+    t, n = shift, 0
     with open(path, "w", encoding="utf-8") as f:
+        if teaser:
+            n += 1
+            f.write(f"{n}\n{ts(0.1)} --> {ts(shift - 0.05)}\n{teaser['speaker']}: {teaser['line']}\n\n")
         for s in ep["shots"]:
             if s.get("line"):
                 n += 1
@@ -129,23 +144,36 @@ def write_srt(ep, path):
             t += s["seconds"]
 
 def finish(series, ep, raw, out):
-    """Scale to 1080x1920, burn dialogue captions, hook text (first 3s) and the series label."""
+    """Cold open (punchline teaser first), then the whole skit; 1080x1920, captions, hook text, series label."""
     work = tempfile.mkdtemp(prefix="skit_")
     try:
         shutil.copy(raw, os.path.join(work, "raw.mp4"))
-        write_srt(ep, os.path.join(work, "subs.srt"))
+        co = cold_open(series, ep)
+        shift = co[1] if co else 0.0
+        write_srt(ep, os.path.join(work, "subs.srt"), shift, co[2] if co else None)
         ff = font_file()
         fnt = ("fontfile='" + ff.replace(":", "\\:") + "'") if ff else "font=Sans"
         label = esc_text(f"{series['name']}  -  Ep. {ep['number']}")
         hook = esc_text(ep.get("hook", ""))
-        vf = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,"
-              "subtitles=subs.srt:force_style='FontName=Arial,Fontsize=10,Bold=1,PrimaryColour=&H0000FFFF,"
-              "OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=70',"
-              f"drawtext={fnt}:text='{label}':fontsize=40:fontcolor=white:borderw=3:bordercolor=black:x=(w-text_w)/2:y=90")
+        look = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,"
+                "subtitles=subs.srt:force_style='FontName=Arial,Fontsize=10,Bold=1,PrimaryColour=&H0000FFFF,"
+                "OutlineColour=&H00000000,BorderStyle=1,Outline=3,Shadow=0,Alignment=2,MarginV=70',"
+                f"drawtext={fnt}:text='{label}':fontsize=40:fontcolor=white:borderw=3:bordercolor=black:x=(w-text_w)/2:y=90")
         if hook:
-            vf += (f",drawtext={fnt}:text='{hook}':fontsize=62:fontcolor=white:borderw=5:bordercolor=black:"
-                   "box=1:boxcolor=black@0.45:boxborderw=18:x=(w-text_w)/2:y=300:enable='lt(t,3)'")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "raw.mp4", "-vf", vf,
+            hsize = min(62, int(960 / (0.6 * max(len(hook), 1))))
+            look += (f",drawtext={fnt}:text='{hook}':fontsize={hsize}:fontcolor=white:borderw=5:bordercolor=black:"
+                     f"box=1:boxcolor=black@0.45:boxborderw=18:x=(w-text_w)/2:y=300:enable='lt(t,{max(shift, 3):.2f})'")
+        if co:
+            s, d = co[0], co[1]
+            fc = (f"[0:v]split[v1][v2];[0:a]asplit[a1][a2];"
+                  f"[v1]trim=start={s:.2f}:duration={d:.2f},setpts=PTS-STARTPTS[cv];"
+                  f"[a1]atrim=start={s:.2f}:duration={d:.2f},asetpts=PTS-STARTPTS[ca];"
+                  f"[v2]setpts=PTS-STARTPTS[mv];[a2]asetpts=PTS-STARTPTS[ma];"
+                  f"[cv][ca][mv][ma]concat=n=2:v=1:a=1[cat][aout];[cat]{look}[vout]")
+            filt = ["-filter_complex", fc, "-map", "[vout]", "-map", "[aout]"]
+        else:
+            filt = ["-vf", look]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "raw.mp4", *filt,
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "final.mp4"], cwd=work, check=True)
         shutil.copy(os.path.join(work, "final.mp4"), out)
@@ -177,6 +205,16 @@ def main():
     series = load_json("series.json")
     if "--spent" in a:
         print(f"spent this month: ${month_spent():.2f} of ${series['budget']['monthly_usd_cap']:.2f}"); return
+    if "--reedit" in a:
+        done = 0
+        for d in sorted(glob.glob(os.path.join("out", "*"))):
+            raw, snap = os.path.join(d, "raw.mp4"), os.path.join(d, "episode.json")
+            if os.path.exists(raw) and os.path.exists(snap):
+                e = load_json(snap)
+                finish(series, e, raw, os.path.join(d, "final.mp4"))
+                with open(os.path.join(d, "post.md"), "w", encoding="utf-8") as f: f.write(post_text(series, e))
+                print(f"  re-edited Ep. {e['number']}: {e['title']}  ($0)"); done += 1
+        print(f"done: {done} episodes re-edited, no Kling credits used"); return
     path = next_episode() if "--next" in a else next((x for x in a if x.endswith(".json")), None)
     if not path: die("give an episode file or --next")
     ep = load_json(path)
@@ -188,8 +226,12 @@ def main():
     lim = series["kling"].get("max_prompt_chars", 2500)
     if len(prompt) > lim: die(f"prompt is {len(prompt)} characters; this model allows {lim} - shorten the character text")
     outdir = os.path.join("out", ep["id"]); os.makedirs(outdir, exist_ok=True)
-    with open(os.path.join(outdir, "prompt.txt"), "w", encoding="utf-8") as f: f.write(prompt)
     raw = os.path.join(outdir, "raw.mp4")
+    if not os.path.exists(raw) or dry:
+        with open(os.path.join(outdir, "prompt.txt"), "w", encoding="utf-8") as f: f.write(prompt)
+    snap = os.path.join(outdir, "episode.json")
+    if os.path.exists(raw) and os.path.exists(snap) and not dry:
+        ep = load_json(snap)   # re-edit with the exact script this video was generated from
 
     if dry:
         placeholder(ep, raw); print("  dry run: placeholder video made (no API call, $0)")
@@ -205,6 +247,8 @@ def main():
         if not key: die("no KLING_API_KEY found - put it in C:\\Clipping\\kling.env")
         task, usd = kling_generate(series, ep, prompt, key, raw)
         log_spend(ep["id"], task, usd, "generate"); print(f"  video downloaded, cost ${usd:.2f}")
+    if not os.path.exists(snap):
+        with open(snap, "w", encoding="utf-8") as f: json.dump(ep, f, ensure_ascii=False, indent=2)
 
     finish(series, ep, raw, os.path.join(outdir, "final.mp4"))
     with open(os.path.join(outdir, "post.md"), "w", encoding="utf-8") as f: f.write(post_text(series, ep))

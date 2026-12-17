@@ -42,5 +42,10 @@
   "kling_full_quality": {
     "path": "/text-to-video/kling-4.0",
     "usd_per_second": 0.15
+  },
+  "cold_open": {
+    "enabled": true,
+    "seconds": 2.0,
+    "offset": 0.2
   }
 }

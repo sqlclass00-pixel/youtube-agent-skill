@@ -7,6 +7,7 @@ Run from the folder that holds series.json (C:\\Clipping\\skits):
   py -3.12 post_episode.py out\\bingo001 --yes         upload the video and schedule it on every app
   add --at "2026-12-16 19:00"  to pick the time (US Eastern); default is the next series post_time
   add --now                    to publish right away instead of scheduling
+  add --replace                cancel this episode's earlier scheduled post and schedule the new edit at the same time
 
 The key goes in zernio.env (ZERNIO_API_KEY=...) here or in C:\\Clipping. Never commit it.
 Standard library only.
@@ -100,21 +101,36 @@ def main():
     if "--accounts" in a: return list_accounts()
     folder = next((x for x in a if not x.startswith("--") and os.path.isdir(x)), None) or die("give an episode folder, e.g. out\\bingo001")
     ep_id = os.path.basename(os.path.normpath(folder))
+    snap = os.path.join(folder, "episode.json")
     ep = next((json.load(open(os.path.join("episodes", f), encoding="utf-8")) for f in sorted(os.listdir("episodes"))
-               if json.load(open(os.path.join("episodes", f), encoding="utf-8"))["id"] == ep_id), None) or die(f"no episode file with id {ep_id}")
+               if json.load(open(os.path.join("episodes", f), encoding="utf-8"))["id"] == ep_id), None) \
+         if not os.path.exists(snap) else json.load(open(snap, encoding="utf-8"))
+    ep = ep or die(f"no episode file with id {ep_id}")
     video = os.path.join(folder, "final.mp4")
     if not os.path.exists(video): die(f"{video} not found - make the episode first")
     if not os.path.exists(ACCOUNTS_FILE): die("run  py -3.12 post_episode.py --accounts  first")
     body = build(series, ep, json.load(open(ACCOUNTS_FILE)))
-    t = when(series, a)
+    old = None
+    if "--replace" in a:
+        rows = [l.strip().split(",") for l in open(LOG, encoding="utf-8")][1:] if os.path.exists(LOG) else []
+        rows = [r for r in rows if r[1] == ep_id and not r[3].startswith("cancelled")]
+        if not rows: die(f"no earlier post of {ep_id} in {LOG} to replace")
+        old = rows[-1]
+    t = when(series, a) if (not old or "--at" in a or "--now" in a) else (None if old[3] == "now" else old[3])
     if t: body.update({"scheduledFor": t, "timezone": "America/New_York"})
     else: body["publishNow"] = True
     print(f"Episode {ep['number']}: {ep['title']}")
     print("  apps:", ", ".join(x["platform"] for x in body["platforms"]))
     print("  when:", t + " (US Eastern)" if t else "right now")
+    if old: print(f"  replaces the earlier scheduled post {old[2]} (it will be cancelled)")
     print("  caption:", body["content"].replace("\n", " / ")[:160])
     if "--yes" not in a:
         print("  nothing sent. Add --yes to upload and schedule."); return
+    if old:
+        print(f"  cancelling the earlier scheduled post {old[2]}...")
+        call("DELETE", f"/posts/{old[2]}")
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(f"{datetime.datetime.now().isoformat(timespec='seconds')},{ep_id},{old[2]},cancelled (replaced)\n")
     print("  uploading video..."); body["mediaItems"] = [{"url": upload(video), "type": "video"}]
     r = call("POST", "/posts", body)
     post = r.get("post") or r
