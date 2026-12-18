@@ -8,6 +8,7 @@ Run from the folder that holds series.json (C:\\Clipping\\skits):
   py -3.12 post_episode.py out\\bingo001 --yes         upload the video and schedule it on every app
   add --at "2026-12-16 19:00"  to pick the time (US Eastern); default is the next series post_time
   add --now                    to publish right away instead of scheduling
+  add --only instagram         post to just these apps (comma-separated), e.g. to retry one that failed
   add --replace                cancel this episode's earlier scheduled post and schedule the new edit at the same time
 
 The key goes in zernio.env (ZERNIO_API_KEY=...) here or in C:\\Clipping. Never commit it.
@@ -70,13 +71,14 @@ def when(series, a):
     if d <= now + datetime.timedelta(minutes=30): d += datetime.timedelta(days=1)
     return d.strftime("%Y-%m-%dT%H:%M:%S")
 
-def build(series, ep, accounts):
+def build(series, ep, accounts, only=None):
     tags = " ".join(series["hashtags"] + ep.get("hashtags", []))
     p = ep["post"]
     short = f"{p['caption']} {tags}"
     long = f"{p['caption']}\n\n{series['footer']}\n{tags}"
     z = series.get("zernio", {})
     want = z.get("platforms", ["tiktok", "instagram", "facebook", "snapchat"])
+    if only: want = [w for w in want if w in only] or only
     plats = []
     for name in want:
         if name not in accounts: print(f"  (skipping {name}: not connected in Zernio)"); continue
@@ -124,7 +126,8 @@ def main():
     video = os.path.join(folder, "final.mp4")
     if not os.path.exists(video): die(f"{video} not found - make the episode first")
     if not os.path.exists(ACCOUNTS_FILE): die("run  py -3.12 post_episode.py --accounts  first")
-    body = build(series, ep, json.load(open(ACCOUNTS_FILE)))
+    only = a[a.index("--only") + 1].split(",") if "--only" in a else None
+    body = build(series, ep, json.load(open(ACCOUNTS_FILE)), only)
     old = None
     if "--replace" in a:
         rows = [l.strip().split(",") for l in open(LOG, encoding="utf-8")][1:] if os.path.exists(LOG) else []
