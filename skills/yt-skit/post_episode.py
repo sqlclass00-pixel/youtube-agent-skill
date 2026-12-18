@@ -3,6 +3,7 @@
 
 Run from the folder that holds series.json (C:\\Clipping\\skits):
   py -3.12 post_episode.py --accounts                 list the accounts connected in Zernio and save their ids
+  py -3.12 post_episode.py --status                   show every scheduled/posted episode and any errors
   py -3.12 post_episode.py out\\bingo001               show exactly what would be posted (nothing is sent)
   py -3.12 post_episode.py out\\bingo001 --yes         upload the video and schedule it on every app
   add --at "2026-12-16 19:00"  to pick the time (US Eastern); default is the next series post_time
@@ -99,6 +100,20 @@ def main():
     if not os.path.exists("series.json"): die("run this from the folder that holds series.json")
     series = json.load(open("series.json", encoding="utf-8"))
     if "--accounts" in a: return list_accounts()
+    if "--status" in a:
+        rows = [l.strip().split(",") for l in open(LOG, encoding="utf-8")][1:] if os.path.exists(LOG) else []
+        live = {}
+        for r in rows:
+            if r[3].startswith("cancelled"): live.pop(r[1], None)
+            else: live[r[1]] = r
+        for ep_id, r in sorted(live.items()):
+            p = call("GET", f"/posts/{r[2]}")
+            p = p.get("post") or p
+            print(f"{ep_id}  {r[3]}  status: {p.get('status')}")
+            for pl in p.get("platforms", []):
+                err = pl.get("errorMessage") or pl.get("error") or ""
+                print(f"    {pl.get('platform'):10} {pl.get('status', '')}  {pl.get('platformPostUrl') or ''} {err}")
+        return
     folder = next((x for x in a if not x.startswith("--") and os.path.isdir(x)), None) or die("give an episode folder, e.g. out\\bingo001")
     ep_id = os.path.basename(os.path.normpath(folder))
     snap = os.path.join(folder, "episode.json")
