@@ -1,42 +1,43 @@
 {
   "id": "bingo006",
   "number": 6,
-  "title": "Shine Shine Arrives",
-  "hook": "Bingo's cousin don land Lagos",
+  "title": "Shine Shine No Dey Share",
+  "hook": "Shine Shine no dey share food",
   "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and a decorated Christmas tree in the corner",
   "shots": [
     {
       "seconds": 4,
-      "action": "the front door opens and Shine Shine struts in wearing tiny sunglasses, his bald head shining in the light; Bingo stares at him from the sofa",
+      "action": "the front door opens and Shine Shine struts in wearing tiny sunglasses, his bald head shining; Bingo looks up from the sofa",
       "speaker": "Shine Shine",
-      "line": "Cousin Bingo! I don land Lagos!"
+      "line": "Cousin Bingo! I don land Lagos. Where food dey?"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo squinting and turning his face away as if the light from Shine Shine's head is blinding him",
+      "action": "Oga Jacob sets one big plate of fried chicken on the floor between the two dogs",
+      "speaker": "Oga Jacob",
+      "line": "Na una two share this chicken o."
+    },
+    {
+      "seconds": 4,
+      "action": "Shine Shine jumps and sits on the whole plate, guarding it, cheeks stuffed with chicken; Bingo stares in shock",
+      "speaker": "Shine Shine",
+      "line": "For village, we share am like this. All for me."
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo turns slowly to the camera, unimpressed",
       "speaker": "Bingo",
-      "line": "Off your head small, e dey blind me."
-    },
-    {
-      "seconds": 4,
-      "action": "Aunty Nkechi leans in through the open window holding her phone, recording",
-      "speaker": "Aunty Nkechi",
-      "line": "Jacob! Who bring torchlight dog come this street?"
-    },
-    {
-      "seconds": 4,
-      "action": "Shine Shine lowers his sunglasses slowly and looks straight at the camera",
-      "speaker": "Shine Shine",
-      "line": "Una dey jealous. Na village cream be this."
+      "line": "Na why your head no get hair. Greed don chop am."
     }
   ],
   "post": {
-    "youtube_title": "My dog's bald cousin came for Christmas 😎✨ | Bingo Ep. 6",
-    "caption": "Shine Shine don land Lagos and the whole street dey blind 😭✨ Who has a cousin like this?"
+    "youtube_title": "My dog's bald cousin ate ALL the chicken 🍗😭 | Bingo Ep. 6",
+    "caption": "Shine Shine came for Christmas and finished the whole chicken 😭🍗 Tag the greedy one in your family!"
   },
   "hashtags": [
+    "#greedy",
     "#baldhead",
-    "#christmasvisit",
-    "#funnydogs"
+    "#funnydogs",
+    "#christmasfood"
   ]
 }
