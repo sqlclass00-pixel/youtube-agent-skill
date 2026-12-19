@@ -55,7 +55,9 @@ def log_spend(ep, task, usd, note):
 def build_prompt(series, ep):
     c = series["characters"]
     lines = [series["style"], "Setting: " + ep.get("setting", series["setting"]) + "."]
-    for name, desc in c.items(): lines.append(f"{name}: {desc}")
+    text = " ".join(s["action"] + " " + s.get("speaker", "") for s in ep["shots"])
+    cast = ep.get("cast") or [n for n in c if n in text]
+    for name in cast: lines.append(f"{name}: {c[name]}")
     lines.append("Multi-shot scene. Characters speak their lines out loud with matching lip movement, natural room sound, no background music, no on-screen text.")
     for i, s in enumerate(ep["shots"], 1):
         say = ""

@@ -1,53 +1,42 @@
 {
   "id": "bingo006",
   "number": 6,
-  "title": "Pepper Soup in the Village",
-  "hook": "Bingo no dey chop dog meat",
-  "setting": "a Nigerian village compound with red earth, a mud-brick house with a zinc roof, palm trees, plastic chairs and a cooking fire",
+  "title": "Shine Shine Arrives",
+  "hook": "Bingo's cousin don land Lagos",
+  "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and a decorated Christmas tree in the corner",
   "shots": [
     {
       "seconds": 4,
-      "action": "in the village compound, Oga Jacob proudly carries a steaming bowl of pepper soup toward Bingo, who sits on a plastic chair",
-      "speaker": "Oga Jacob",
-      "line": "Bingo! Village special. Eat am, e sweet!"
+      "action": "the front door opens and Shine Shine struts in wearing tiny sunglasses, his bald head shining in the light; Bingo stares at him from the sofa",
+      "speaker": "Shine Shine",
+      "line": "Cousin Bingo! I don land Lagos!"
     },
     {
       "seconds": 4,
-      "action": "Bingo sniffs the bowl, his eyebrows rise slowly",
+      "action": "close-up of Bingo squinting and turning his face away as if the light from Shine Shine's head is blinding him",
       "speaker": "Bingo",
-      "line": "Oga... which meat be this?"
+      "line": "Off your head small, e dey blind me."
     },
     {
       "seconds": 4,
-      "action": "Oga Jacob avoids eye contact and whistles",
-      "speaker": "Oga Jacob",
-      "line": "Ehm... na bush meat."
+      "action": "Aunty Nkechi leans in through the open window holding her phone, recording",
+      "speaker": "Aunty Nkechi",
+      "line": "Jacob! Who bring torchlight dog come this street?"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo pushing the bowl away with one paw, deeply offended",
-      "speaker": "Bingo",
-      "line": "Bush meat wey get collar?!"
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob freezes, then quickly pulls the bowl back",
-      "speaker": "Oga Jacob",
-      "line": "Okay, okay! Na rice I go bring!"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo stands on the chair and looks at the camera dramatically",
-      "speaker": "Bingo",
-      "line": "For this village, I no dey chop anything again."
+      "action": "Shine Shine lowers his sunglasses slowly and looks straight at the camera",
+      "speaker": "Shine Shine",
+      "line": "Una dey jealous. Na village cream be this."
     }
   ],
   "post": {
-    "youtube_title": "Oga tried to give my dog village pepper soup 😳 | Bingo Ep. 6",
-    "caption": "Bingo no dey chop dog meat o 😂 Village trip don spoil. Who else don see this kind thing?"
+    "youtube_title": "My dog's bald cousin came for Christmas 😎✨ | Bingo Ep. 6",
+    "caption": "Shine Shine don land Lagos and the whole street dey blind 😭✨ Who has a cousin like this?"
   },
   "hashtags": [
-    "#villagelife",
-    "#peppersoup"
+    "#baldhead",
+    "#christmasvisit",
+    "#funnydogs"
   ]
 }

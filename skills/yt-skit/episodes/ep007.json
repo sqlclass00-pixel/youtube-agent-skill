@@ -1,51 +1,42 @@
 {
   "id": "bingo007",
   "number": 7,
-  "title": "The New Cat",
-  "hook": "Bingo don resign",
+  "title": "Emeka Smells Jollof",
+  "hook": "Emeka get GPS for jollof",
+  "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and a decorated Christmas tree in the corner",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Jacob walks into the living room smiling, holding a small fluffy white cat; Bingo sits on a dining chair and his face drops",
+      "action": "Oga Jacob sets a big steaming pot of jollof rice on the dining table; Bingo and Shine Shine sit beside it drooling",
       "speaker": "Oga Jacob",
-      "line": "Bingo, meet your new sister!"
+      "line": "Finally, my Christmas jollof is ready!"
     },
     {
       "seconds": 4,
-      "action": "close-up of Bingo staring at the cat in silent shock, then slowly at Oga Jacob",
+      "action": "the doorbell rings and Emeka walks in at once, smiling widely with a spoon already in his hand",
+      "speaker": "Emeka",
+      "line": "Jacob my guy! I just dey pass."
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo leans toward Shine Shine and whispers",
       "speaker": "Bingo",
-      "line": "Oga. After seven years."
+      "line": "This man get GPS for jollof."
     },
     {
       "seconds": 4,
-      "action": "the cat jumps onto the chair where Bingo was sitting and curls up",
-      "speaker": "Bingo",
-      "line": "She don even collect my seat?"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo walks toward the front door carrying a small travel bag in his mouth",
-      "speaker": "Oga Jacob",
-      "line": "Bingo, where you dey go?"
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo drops the bag at the door and turns back dramatically",
-      "speaker": "Bingo",
-      "line": "My village. Call me when you sell am."
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob laughs and the cat yawns, unbothered",
-      "speaker": "Oga Jacob",
-      "line": "Bingo, na you go cook for am!"
+      "action": "Emeka sits down and pulls the whole pot toward himself as Bingo, Shine Shine and Oga Jacob stare in shock",
+      "speaker": "Emeka",
+      "line": "I no go chop much. Just this one pot."
     }
   ],
   "post": {
-    "youtube_title": "I brought home a cat and my dog quit 😭 | Bingo Ep. 7",
-    "caption": "Seven years of loyalty and Oga brings a CAT? 😭 Would you forgive him?"
+    "youtube_title": "Every family has THIS friend at Christmas 😂🍛 | Bingo Ep. 7",
+    "caption": "Emeka no dey miss any jollof o 😂🍛 Tag your friend wey dey appear for food time!"
   },
   "hashtags": [
-    "#dogvscat"
+    "#jollof",
+    "#christmasfood",
+    "#naijafriends"
   ]
 }
