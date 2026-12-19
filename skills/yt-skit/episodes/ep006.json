@@ -1,43 +1,49 @@
 {
   "id": "bingo006",
   "number": 6,
-  "title": "Shine Shine No Dey Share",
-  "hook": "Shine Shine no dey share food",
-  "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and a decorated Christmas tree in the corner",
+  "title": "Cousin Emeka Came for Christmas",
+  "hook": "Cousin don finish the Christmas food",
+  "setting": "a bright Lagos living room decorated for Christmas, with a Christmas tree, tinsel and a dining table full of Christmas food: jollof rice, fried chicken and moi moi",
   "shots": [
     {
       "seconds": 4,
-      "action": "the front door opens and Shine Shine struts in wearing tiny sunglasses, his bald head shining; Bingo looks up from the sofa",
-      "speaker": "Shine Shine",
-      "line": "Cousin Bingo! I don land Lagos. Where food dey?"
-    },
-    {
-      "seconds": 4,
-      "action": "Oga Jacob sets one big plate of fried chicken on the floor between the two dogs",
+      "action": "Oga Jacob proudly finishes setting the Christmas table full of jollof rice, fried chicken and moi moi while Bingo watches excitedly",
       "speaker": "Oga Jacob",
-      "line": "Na una two share this chicken o."
+      "line": "Christmas food don ready! Make we enjoy."
     },
     {
       "seconds": 4,
-      "action": "Shine Shine jumps and sits on the whole plate, guarding it, cheeks stuffed with chicken; Bingo stares in shock",
-      "speaker": "Shine Shine",
-      "line": "For village, we share am like this. All for me."
+      "action": "the front door opens and Cousin Emeka walks in smiling, with his bald dog Shine Shine strutting beside him in tiny sunglasses",
+      "speaker": "Emeka",
+      "line": "Cousin Jacob! We come celebrate with you!"
     },
     {
       "seconds": 4,
-      "action": "Bingo turns slowly to the camera, unimpressed",
+      "action": "Emeka piles a mountain of jollof and chicken on his plate while Shine Shine grabs a whole chicken leg; Oga Jacob smiles kindly",
+      "speaker": "Oga Jacob",
+      "line": "No wahala, na Christmas. Chop well."
+    },
+    {
+      "seconds": 4,
+      "action": "close-up of Bingo staring at the empty dishes, then up at Oga Jacob in disbelief",
       "speaker": "Bingo",
-      "line": "Na why your head no get hair. Greed don chop am."
+      "line": "Oga, dem don finish everything. Even my own."
+    },
+    {
+      "seconds": 4,
+      "action": "Emeka pats his full belly while Shine Shine licks the last empty plate; Bingo's face drops",
+      "speaker": "Emeka",
+      "line": "Thank you cousin! We go come back for New Year!"
     }
   ],
   "post": {
-    "youtube_title": "My dog's bald cousin ate ALL the chicken 🍗😭 | Bingo Ep. 6",
-    "caption": "Shine Shine came for Christmas and finished the whole chicken 😭🍗 Tag the greedy one in your family!"
+    "youtube_title": "My cousin and his dog ate ALL the Christmas food 🍗😭 | Bingo Ep. 6",
+    "caption": "Oga Jacob said 'na Christmas, chop well'… cousin and his dog take am serious 😭🍗 Tag the cousin wey dey finish food!"
   },
   "hashtags": [
+    "#christmasfood",
     "#greedy",
-    "#baldhead",
-    "#funnydogs",
-    "#christmasfood"
+    "#naijafamily",
+    "#jollof"
   ]
 }

@@ -1,42 +1,42 @@
 {
   "id": "bingo007",
   "number": 7,
-  "title": "Emeka Smells Jollof",
-  "hook": "Emeka get GPS for jollof",
-  "setting": "a bright, modern Lagos living room with a wooden dining table, a green potted plant and a decorated Christmas tree in the corner",
+  "title": "Shine Shine on Guard Duty",
+  "hook": "Bald head get work",
+  "setting": "the same Lagos living room at night, lights off, moonlight coming through the window",
   "shots": [
     {
       "seconds": 4,
-      "action": "Oga Jacob sets a big steaming pot of jollof rice on the dining table; Bingo and Shine Shine sit beside it drooling",
+      "action": "Oga Jacob in pajamas points at Bingo and Shine Shine lying on the rug",
       "speaker": "Oga Jacob",
-      "line": "Finally, my Christmas jollof is ready!"
+      "line": "Una two guard this house tonight o."
     },
     {
       "seconds": 4,
-      "action": "the doorbell rings and Emeka walks in at once, smiling widely with a spoon already in his hand",
-      "speaker": "Emeka",
-      "line": "Jacob my guy! I just dey pass."
-    },
-    {
-      "seconds": 4,
-      "action": "Bingo leans toward Shine Shine and whispers",
+      "action": "Bingo stretches out and closes his eyes",
       "speaker": "Bingo",
-      "line": "This man get GPS for jollof."
+      "line": "Shine Shine, you dey do first shift."
     },
     {
       "seconds": 4,
-      "action": "Emeka sits down and pulls the whole pot toward himself as Bingo, Shine Shine and Oga Jacob stare in shock",
-      "speaker": "Emeka",
-      "line": "I no go chop much. Just this one pot."
+      "action": "a clumsy burglar in a black hoodie tiptoes in; Shine Shine turns his bald head and it reflects the moonlight like a bright flashlight; the burglar panics and runs out",
+      "speaker": "Shine Shine",
+      "line": "Who dey there?!"
+    },
+    {
+      "seconds": 4,
+      "action": "Bingo opens one eye and looks at Shine Shine's glowing head",
+      "speaker": "Bingo",
+      "line": "Okay. Your head get work."
     }
   ],
   "post": {
-    "youtube_title": "Every family has THIS friend at Christmas 😂🍛 | Bingo Ep. 7",
-    "caption": "Emeka no dey miss any jollof o 😂🍛 Tag your friend wey dey appear for food time!"
+    "youtube_title": "My dog's bald friend scared off a thief 😂🔦 | Bingo Ep. 7",
+    "caption": "Shine Shine head na security light 😭🔦 Who needs CCTV?"
   },
   "hashtags": [
-    "#jollof",
-    "#christmasfood",
-    "#naijafriends"
+    "#securitydog",
+    "#baldhead",
+    "#funnydogs"
   ]
 }
