@@ -57,12 +57,20 @@ def build_prompt(series, ep):
     lines = [series["style"], "Setting: " + ep.get("setting", series["setting"]) + "."]
     text = " ".join(s["action"] + " " + s.get("speaker", "") for s in ep["shots"])
     cast = ep.get("cast") or [n for n in c if n in text]
-    for name in cast: lines.append(f"{name}: {c[name]}")
+    v2 = series.get("voice_v2") or {}
+    v2 = v2 if ep.get("number", 0) >= v2.get("from_episode", 10**9) else {}   # Ep. 1-10 keep their exact prompt
+    for name in cast:
+        if name in v2.get("voices", {}):   # the new voice replaces the old "talks in ..." part
+            look = re.sub(r"(;|,|\s+and)?\s*talks [^;]*", "", c[name]).strip("; ")
+            lines.append(f"{name}: {look}"); lines.append(f"{name}'s voice: {v2['voices'][name]}")
+        else: lines.append(f"{name}: {c[name]}")
     lines.append("Multi-shot scene. Characters speak their lines out loud with matching lip movement, natural room sound, no background music, no on-screen text.")
+    if v2.get("direction"): lines.append(v2["direction"])
     for i, s in enumerate(ep["shots"], 1):
         say = ""
         if s.get("line"):
-            say = f' {s["speaker"]} says: "{s["line"]}"'
+            how = f', {s["delivery"]}' if v2 and s.get("delivery") else ""
+            say = f' {s["speaker"]} says{how}: "{s["line"]}"'
         lines.append(f"shot {i}, {s['seconds']}, {s['action']}.{say};")
     lines.append(series.get("negative", ""))
     return "\n".join(l for l in lines if l)

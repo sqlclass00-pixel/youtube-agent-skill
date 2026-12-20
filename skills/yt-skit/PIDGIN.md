@@ -62,3 +62,13 @@ I no send you (I don't care about you) · e no concern me · no vex (sorry) · I
 - One or two Pidgin words the whole world gets (*wahala*, *abeg*, *oya*) help non-Nigerian viewers follow.
 - Laugh with the characters, never at Nigerians: no 419 scam, juju or "dog meat" jokes, no insults like *werey* or *mumu* aimed at real groups.
 - Read the line out loud. If it sounds like English with an accent, rewrite it.
+
+## Making the voices sound less robotic (Ep. 11 onward, automatic)
+- `series.json` -> `voice_v2` gives every character a real Nigerian voice (Lagos, Yoruba or Igbo accent)
+  and tells Kling: native speakers, natural intonation, laughs, gasps and *mtchew*, no flat TTS voice.
+  It only applies from `from_episode` (11), so Ep. 1-10 keep their exact prompt.
+- Give each shot a `"delivery"`, the way the line is said, so it doesn't come out flat:
+  `"delivery": "shouting in shock, voice cracking"` · `"under his breath, unbothered"` · `"laughing while talking"`.
+- Short lines with an exclamation (*Ah ahn!*, *Chai!*) sound more human than long, tidy sentences.
+- If Kling's voices still sound fake, the real fix is real voices: record the lines on a phone
+  (you, or Nigerian friends) and lip-sync them onto the video. Ask Claude to set that up.

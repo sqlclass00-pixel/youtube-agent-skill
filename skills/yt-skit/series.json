@@ -50,5 +50,16 @@
     "enabled": true,
     "seconds": 2.0,
     "offset": 0.2
+  },
+  "voice_v2": {
+    "from_episode": 11,
+    "direction": "All dialogue is spoken by native Nigerian speakers in real Nigerian Pidgin with authentic Lagos accents and natural Nigerian intonation, rhythm and stretched vowels; expressive and emotional, like real people gisting, with natural laughs, gasps, hisses (mtchew) and exclamations between words. Not American, not British, not a fake accent, not a flat or robotic text-to-speech voice.",
+    "voices": {
+      "Bingo": "deep, slow, relaxed Nigerian male voice with a thick Lagos accent; speaks Pidgin like a calm, unbothered Lagos big man; dry delivery with pauses before the punchline",
+      "Oga Jacob": "fast, loud Lagos man's voice, Yoruba-accented English mixed with Pidgin; his pitch rises and his words speed up when he is frustrated",
+      "Shine Shine": "high-pitched, fast, cheeky voice with a strong Lagos Pidgin accent, like a show-off Lagos street boy",
+      "Aunty Nkechi": "loud, dramatic Igbo-accented Nigerian woman's voice, high and fast like market gossip, big gasps and 'Chei!'",
+      "Emeka": "smooth, sing-song Igbo-accented Nigerian voice, relaxed and charming, chuckles while he talks"
+    }
   }
 }
