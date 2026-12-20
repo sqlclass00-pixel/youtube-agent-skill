@@ -39,3 +39,10 @@ py -3.12 make_episode.py --spent             # month's spend vs cap
 - Every generated video keeps the exact script it was made from in `out/<id>/episode.json`; re-edits and posts use that.
 - `make_episode.py --reedit` re-edits every made episode with the current settings, no Kling spend.
 - `post_episode.py out\<id> --replace --yes` cancels the episode's earlier scheduled post and schedules the new edit at the same time.
+
+## New or wiped PC
+One PowerShell line rebuilds everything in `C:\Clipping\skits` (Python 3.12, ffmpeg, scripts, episodes,
+keys in `C:\Clipping`, this month's spend, Zernio account ids, a free test video). It spends nothing:
+```
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/sqlclass00-pixel/youtube-agent-skill/claude/trusting-faraday-8sdhin/skills/yt-skit/setup_windows.ps1 | iex"
+```
