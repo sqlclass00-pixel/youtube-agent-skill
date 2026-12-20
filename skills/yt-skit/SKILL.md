@@ -27,6 +27,7 @@ py -3.12 make_episode.py --spent             # month's spend vs cap
 - Hook text = the situation in under 6 words. Title: situation + emoji + "| Bingo Ep. N".
 - Every episode must be a genuinely new joke (repetitive mass-produced AI content gets demonetized).
 - Every post is labeled as AI / altered content on each app.
+- From Ep. 11 on, write every line by `PIDGIN.md` (real Naija Pidgin, each character's voice). Ep. 1-10 stay as written.
 
 ## Posting (Zernio)
 - `post_episode.py --accounts` saves the ids of the apps connected in Zernio.
