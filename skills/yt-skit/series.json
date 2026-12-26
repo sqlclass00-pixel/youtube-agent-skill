@@ -15,7 +15,8 @@
     "path": "/text-to-video/kling-4.0-flash",
     "resolution": "720p",
     "usd_per_second": 0.094,
-    "max_prompt_chars": 26000
+    "max_prompt_chars": 26000,
+    "max_seconds": 20
   },
   "budget": {
     "monthly_usd_cap": 38
@@ -44,11 +45,19 @@
   },
   "kling_full_quality": {
     "path": "/text-to-video/kling-4.0",
-    "usd_per_second": 0.15
+    "usd_per_second": 0.15,
+    "max_seconds": 30
   },
   "cold_open": {
     "enabled": true,
     "seconds": 2.0,
     "offset": 0.2
-  }
+  },
+  "done_episodes": [
+    "bingo001",
+    "bingo002",
+    "bingo003",
+    "bingo004",
+    "bingo005"
+  ]
 }

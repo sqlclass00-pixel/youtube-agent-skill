@@ -195,9 +195,11 @@ def post_text(series, ep):
             f"Best time to post (US Eastern): {series.get('post_time', '7:00 PM')}\n")
 
 # ---------- main ----------
-def next_episode():
+def next_episode(series):
+    done = set(series.get("done_episodes", []))
     for p in sorted(glob.glob("episodes/ep*.json")):
         e = load_json(p)
+        if e["id"] in done: continue
         if not os.path.exists(os.path.join("out", e["id"], "final.mp4")): return p
     die("every episode in episodes/ already has a video - write more scripts first")
 
@@ -217,7 +219,7 @@ def main():
                 with open(os.path.join(d, "post.md"), "w", encoding="utf-8") as f: f.write(post_text(series, e))
                 print(f"  re-edited Ep. {e['number']}: {e['title']}  ($0)"); done += 1
         print(f"done: {done} episodes re-edited, no Kling credits used"); return
-    path = next_episode() if "--next" in a else next((x for x in a if x.endswith(".json")), None)
+    path = next_episode(series) if "--next" in a else next((x for x in a if x.endswith(".json")), None)
     if not path: die("give an episode file or --next")
     ep = load_json(path)
     dry, yes = "--dry-run" in a, "--yes" in a
@@ -225,6 +227,9 @@ def main():
     est = total * series["kling"]["usd_per_second"]
     prompt = build_prompt(series, ep)
     print(f"Episode {ep['number']}: {ep['title']}  ({len(ep['shots'])} shots, {total}s, about ${est:.2f})")
+    mx = series["kling"].get("max_seconds", 30)
+    if total > mx and not dry:
+        die(f"this episode is {total}s but the current Kling model allows at most {mx}s - shorten it to {mx}s or less")
     lim = series["kling"].get("max_prompt_chars", 2500)
     if len(prompt) > lim: die(f"prompt is {len(prompt)} characters; this model allows {lim} - shorten the character text")
     outdir = os.path.join("out", ep["id"]); os.makedirs(outdir, exist_ok=True)
